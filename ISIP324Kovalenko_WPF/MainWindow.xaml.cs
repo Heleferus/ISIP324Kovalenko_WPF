@@ -24,5 +24,15 @@ namespace ISIP324Kovalenko_WPF
         {
             InitializeComponent();
         }
+
+        private void MenuItem_Click(object sender, RoutedEventArgs e)
+        {
+            MainFrame.Navigate(new Uri("Pagess/AssemblerPage.xaml", UriKind.Relative));
+        }
+
+        private void MenuItem_Click_1(object sender, RoutedEventArgs e)
+        {
+            MainFrame.Navigate(new Uri("Pagess/SavedConfigsPage.xaml", UriKind.Relative));
+        }
     }
 }

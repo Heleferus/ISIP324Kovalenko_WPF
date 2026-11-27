@@ -13,7 +13,7 @@ using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
 
-namespace ISIP324Kovalenko_WPF.Page
+namespace ISIP324Kovalenko_WPF.Pagess
 {
     /// <summary>
     /// Логика взаимодействия для SavedConfigsPage.xaml
