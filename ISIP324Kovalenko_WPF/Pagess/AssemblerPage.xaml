@@ -48,7 +48,7 @@
                                 <ColumnDefinition Width="*"/>
                             </Grid.ColumnDefinitions>
                             <Image Grid.Column="0" Source="{Binding image}" Stretch="Uniform" Margin="3"/>
-                            
+
                             <StackPanel Grid.Column="1" VerticalAlignment="Center">
                                 <TextBlock Text="{Binding name}" FontSize="15" FontWeight="SemiBold" TextWrapping="Wrap"/>
                                 <TextBlock Margin="0,4,0,0" TextWrapping="Wrap">
@@ -59,6 +59,7 @@
                                     <Run Text="Тип: "/>
                                     <Run Text="{Binding parttype_.name}"/>
                                 </TextBlock>
+                                <TextBlock Text="{Binding Characteristics}"  TextWrapping="Wrap"/>
                                 <TextBlock Text="{Binding price, StringFormat={}{0} ₽}" FontWeight="Bold" Margin="0,4,0,0"/>
                             </StackPanel>
                         </Grid>
@@ -66,6 +67,43 @@
                 </ListBox.ItemTemplate>
             </ListBox>
         </Grid>
+        <Grid Grid.Column="2">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="250"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+            <ListBox x:Name="SavedPartsListBox" Grid.Row="0"  ScrollViewer.HorizontalScrollBarVisibility="Disabled" BorderThickness="0">
+            <ListBox.ItemTemplate>
+                <DataTemplate>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="80"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <Image Grid.Column="0" Source="{Binding image}" Stretch="Uniform" Margin="3"/>
+
+                        <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                            <TextBlock Text="{Binding name}" FontSize="15" FontWeight="SemiBold" TextWrapping="Wrap"/>
+                            <TextBlock Margin="0,4,0,0" TextWrapping="Wrap">
+                            <Run Text="Производитель: "/>
+                            <Run Text="{Binding manufacturer_.name}"/>
+                            </TextBlock>
+                            <TextBlock TextWrapping="Wrap">
+                        <Run Text="Тип: "/>
+                        <Run Text="{Binding parttype_.name}"/>
+                            </TextBlock>
+                            <TextBlock Text="{Binding Characteristics}"  TextWrapping="Wrap"/>
+                            <TextBlock Text="{Binding price, StringFormat={}{0} ₽}" FontWeight="Bold" Margin="0,4,0,0"/>
+                        </StackPanel>
+                    </Grid>
+                </DataTemplate>
+            </ListBox.ItemTemplate>
+            </ListBox>
+            <TextBlock x:Name="TotalPriceTextBlock" Grid.Row="1" Margin="10,0,10,0" FontSize="16" FontWeight="Bold" Text="Общая стоимость: 0 ₽"/>
+            <Button x:Name="SaveBuildButton" Grid.Row="2" Content="Сохранить сборку" Height="32" Margin="10" Click="SaveBuildButton_Click"/>
+        </Grid>
+
     </Grid>
 </Page>
 

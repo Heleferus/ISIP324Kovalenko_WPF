@@ -93,5 +93,9 @@ namespace ISIP324Kovalenko_WPF.Pagess
             ComponentTypeComboBox.SelectedIndex = 0;
             ApplyFilters();
         }
+
+        private void SaveBuildButton_Click(object sender, RoutedEventArgs e)
+        {
+        }   
     }
 }
