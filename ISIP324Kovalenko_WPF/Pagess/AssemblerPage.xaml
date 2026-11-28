@@ -11,11 +11,96 @@
     <Grid>
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="*" />
-            <ColumnDefinition Width="2*" />
-            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="2*"/>
+            <ColumnDefinition Width="*"/>
         </Grid.ColumnDefinitions>
-        
-        
+        <ScrollViewer Grid.Column="0" VerticalScrollBarVisibility="Auto">
+            <StackPanel Margin="10">
+                <TextBlock Text="Поиск и фильтры" FontSize="16" FontWeight="Bold" Margin="0,0,0,12" HorizontalAlignment="Center"/>
 
+                <TextBlock Text="Поиск" FontSize="14" FontWeight="SemiBold" Margin="0,0,0,5"/>
+                <TextBox x:Name="SearchTextBox" Height="30" Padding="5,4" TextChanged="SearchTextBox_TextChanged"/>
+
+                <TextBlock Text="Производитель" FontSize="14" FontWeight="SemiBold" Margin="0,15,0,5"/>
+                <ComboBox x:Name="ManufacturerComboBox" Height="30" DisplayMemberPath="name" SelectionChanged="Filter_SelectionChanged"/>
+
+                <TextBlock Text="Тип комплектующего" FontSize="14" FontWeight="SemiBold" Margin="0,15,0,5"/>
+                <ComboBox x:Name="ComponentTypeComboBox" Height="30" DisplayMemberPath="name"  SelectionChanged="Filter_SelectionChanged"/>
+
+                <Button Content="Сбросить фильтры" Height="32" Margin="0,20,0,0" Click="ResetFilters_Click"/>
+            </StackPanel>
+        </ScrollViewer>
+
+        <Grid Grid.Column="1" Margin="10">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <TextBlock x:Name="ResultsTextBlock" Grid.Row="0" Margin="0,0,0,8" FontWeight="SemiBold" Text="Комплектующие"/>
+
+            <ListBox x:Name="PartsListBox" Grid.Row="1" ScrollViewer.HorizontalScrollBarVisibility="Disabled" BorderThickness="0">
+                <ListBox.ItemTemplate>
+                    <DataTemplate>
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="80"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <Image Grid.Column="0" Source="{Binding image}" Stretch="Uniform" Margin="3"/>
+                            
+                            <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                <TextBlock Text="{Binding name}" FontSize="15" FontWeight="SemiBold" TextWrapping="Wrap"/>
+                                <TextBlock Margin="0,4,0,0" TextWrapping="Wrap">
+                                        <Run Text="Производитель: "/>
+                                        <Run Text="{Binding manufacturer_.name}"/>
+                                </TextBlock>
+                                <TextBlock TextWrapping="Wrap">
+                                    <Run Text="Тип: "/>
+                                    <Run Text="{Binding parttype_.name}"/>
+                                </TextBlock>
+                                <TextBlock Text="{Binding price, StringFormat={}{0} ₽}" FontWeight="Bold" Margin="0,4,0,0"/>
+                            </StackPanel>
+                        </Grid>
+                    </DataTemplate>
+                </ListBox.ItemTemplate>
+            </ListBox>
+        </Grid>
     </Grid>
 </Page>
+
+
+
+
+
+<!--Необходимо создать оконное приложение "Собери сам" для возможности сборки полноценного ПК.
+
+Пользовательский интерфейс должен быть "резиновым"/"адаптивным", без всяких "Margin=255,1040,-20,0" и тому подобные.
+
+Делайте интерфейс понятным как для себя, так и для других людей.
+
+Должен быть реализован следующий функционал:
+
+Страница для выбора комплектующего
+
+Поиск по комплектующим
+
+Фильтрация по производителям комплектующих
+
+Вывод всех выбранных комплектующих с их характеристиками и ценой
+
+Сбоку от списка выбранных комплектующих должна отображаться цена всей сборки
+
+Возможность сохранить сборку с указанием названия сборки и именем автора
+
+Страница для просмотра сохранённых сборок
+
+Обязательно должна быть реализована проверка на совместимости комплектующих. Основные:
+
+Совместимость сокета процессора, материнской платы и кулера охлаждения процессора
+
+Совместимость форм-фактора материнской платы и корпуса
+
+Совместимость типа памяти у материнской платы и оперативной памяти
+
+Совместимость мощности блока питания с потреблением питания видеокартой-->
