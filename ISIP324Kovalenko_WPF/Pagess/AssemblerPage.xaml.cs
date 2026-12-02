@@ -105,7 +105,7 @@ namespace ISIP324Kovalenko_WPF.Pagess
                 MessageBox.Show("Сборка пуста. Добавьте комплектующие перед сохранением.", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
                 return;
             }
-            var saveWindow = new Windows.SaveAssmeblyWindow();
+            var saveWindow = new Windows.SaveAssmeblyWindow(_assemblyParts.ToList());
             saveWindow.ShowDialog();
         }
 

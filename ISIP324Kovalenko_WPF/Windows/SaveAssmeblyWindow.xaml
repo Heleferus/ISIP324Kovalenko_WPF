@@ -5,7 +5,7 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:ISIP324Kovalenko_WPF.Windows"
         mc:Ignorable="d"
-        Title="SaveAssmeblyWindow" Height="Auto" Width="Auto">
+        Title="SaveAssmeblyWindow" Height="300" Width="300">
     <Grid>
         <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Width="300">
             <TextBlock Text="Сборка" FontSize="16" FontWeight="Bold" Margin="0,0,0,10" HorizontalAlignment="Left" />

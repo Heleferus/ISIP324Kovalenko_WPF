@@ -19,9 +19,12 @@ namespace ISIP324Kovalenko_WPF.Windows
     /// </summary>
     public partial class SaveAssmeblyWindow : Window
     {
-        public SaveAssmeblyWindow()
+        private List<basepart_> _parts;
+
+        public SaveAssmeblyWindow(List<basepart_> parts)
         {
             InitializeComponent();
+            _parts = parts ?? new List<basepart_>();
         }
 
         private void SaveButton_Click(object sender, RoutedEventArgs e)
@@ -40,6 +43,16 @@ namespace ISIP324Kovalenko_WPF.Windows
                 return;
             }
             var assembly = new assembly_ { name = assemblyName, author = author };
+            foreach (var part in _parts)
+            {
+                assembly.partassembly_.Add(new partassembly_
+                {
+                    assembly_ = assembly,
+                    basepart_ = part,
+                    partid = part.id
+                });
+            }
+
             Core.Context.assembly_.Add(assembly);
             Core.Context.SaveChanges();
             MessageBox.Show("Сборка успешно сохранена!", "Успех", MessageBoxButton.OK, MessageBoxImage.Information);
