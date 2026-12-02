@@ -5,7 +5,7 @@
       xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
       xmlns:local="clr-namespace:ISIP324Kovalenko_WPF.Pagess"
       mc:Ignorable="d" 
-      d:DesignHeight="450" d:DesignWidth="800"
+      d:DesignHeight="500" d:DesignWidth="800"
       Title="AssemblerPage">
         
     <Grid>
@@ -39,7 +39,7 @@
 
             <TextBlock x:Name="ResultsTextBlock" Grid.Row="0" Margin="0,0,0,8" FontWeight="SemiBold" Text="Комплектующие"/>
 
-            <ListBox x:Name="PartsListBox" Grid.Row="1" ScrollViewer.HorizontalScrollBarVisibility="Disabled" BorderThickness="0">
+            <ListBox x:Name="PartsListBox" Grid.Row="1" ScrollViewer.HorizontalScrollBarVisibility="Disabled" BorderThickness="0" HorizontalContentAlignment="Stretch">
                 <ListBox.ItemTemplate>
                     <DataTemplate>
                         <Grid>
@@ -60,7 +60,8 @@
                                     <Run Text="{Binding parttype_.name}"/>
                                 </TextBlock>
                                 <TextBlock Text="{Binding Characteristics}"  TextWrapping="Wrap"/>
-                                <TextBlock Text="{Binding price, StringFormat={}{0} ₽}" FontWeight="Bold" Margin="0,4,0,0"/>
+                                <TextBlock Text="{Binding price, StringFormat={}{0:N0} ₽}" FontWeight="Bold" Margin="0,4,0,0"/>
+                                <Button x:Name="AddInAssembly" Content="Добавить в сборку" Margin="5" Click="AddInAssembly_Click" />
                             </StackPanel>
                         </Grid>
                     </DataTemplate>
@@ -69,11 +70,11 @@
         </Grid>
         <Grid Grid.Column="2">
             <Grid.RowDefinitions>
-                <RowDefinition Height="250"/>
                 <RowDefinition Height="*"/>
                 <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
             </Grid.RowDefinitions>
-            <ListBox x:Name="SavedPartsListBox" Grid.Row="0"  ScrollViewer.HorizontalScrollBarVisibility="Disabled" BorderThickness="0">
+            <ListBox x:Name="SavedPartsListBox" Grid.Row="0"  ScrollViewer.HorizontalScrollBarVisibility="Disabled" BorderThickness="0" HorizontalContentAlignment="Stretch">
             <ListBox.ItemTemplate>
                 <DataTemplate>
                     <Grid>
@@ -94,7 +95,8 @@
                         <Run Text="{Binding parttype_.name}"/>
                             </TextBlock>
                             <TextBlock Text="{Binding Characteristics}"  TextWrapping="Wrap"/>
-                            <TextBlock Text="{Binding price, StringFormat={}{0} ₽}" FontWeight="Bold" Margin="0,4,0,0"/>
+                            <TextBlock Text="{Binding price, StringFormat={}{0:N0} ₽}" FontWeight="Bold" Margin="0,4,0,0"/>
+                            <Button Content="Удалить из сборки" Click="RemoveFromAssembly_Click"/>
                         </StackPanel>
                     </Grid>
                 </DataTemplate>

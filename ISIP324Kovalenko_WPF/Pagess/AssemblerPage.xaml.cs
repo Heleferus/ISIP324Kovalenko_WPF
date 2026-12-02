@@ -23,9 +23,13 @@ namespace ISIP324Kovalenko_WPF.Pagess
     public partial class AssemblerPage : Page
     {
         public List<basepart_> AllParts { get; set; }
+        private readonly ObservableCollection<basepart_> _assemblyParts = new ObservableCollection<basepart_>();
+
         public AssemblerPage()
         {
             InitializeComponent();
+            SavedPartsListBox.ItemsSource = _assemblyParts;
+            UpdateTotalPrice();
             LoadData();
         }
 
@@ -96,6 +100,100 @@ namespace ISIP324Kovalenko_WPF.Pagess
 
         private void SaveBuildButton_Click(object sender, RoutedEventArgs e)
         {
-        }   
+        }
+
+        private void AddInAssembly_Click(object sender, RoutedEventArgs e)
+        {
+            var button = sender as Button;
+            if (button == null) return;
+
+            var part = button.DataContext as basepart_;
+            if (part == null) return;
+
+            foreach (var assemblyPart in _assemblyParts)
+            {
+                if (assemblyPart.id == part.id)
+                {
+                    MessageBox.Show("Эта комплектующая уже добавлена в сборку.", "Сборка ПК",
+                        MessageBoxButton.OK, MessageBoxImage.Information);
+                    return;
+                }
+
+                if (assemblyPart.parttypeid == part.parttypeid)
+                {
+                    string typeName = part.parttype_ == null ? "этого типа" : part.parttype_.name;
+                    MessageBox.Show("В сборке уже есть комплектующая типа «" + typeName + "».", "Сборка ПК",
+                        MessageBoxButton.OK, MessageBoxImage.Information);
+                    return;
+                }
+
+                var cpu = part.cpu_ != null ? part.cpu_ : assemblyPart.cpu_;
+                var mb = part.motherboard_ != null ? part.motherboard_ : assemblyPart.motherboard_;
+                var cooler  = part.processorcooler_ != null ? part.processorcooler_ : assemblyPart.processorcooler_;
+                var pccase = part.case_ != null ? part.case_ : assemblyPart.case_;
+                var ram = part.ram_ != null ? part.ram_ : assemblyPart.ram_;
+                var psu = part.powersupply_ != null ? part.powersupply_ : assemblyPart.powersupply_;
+                var gpu = part.gpu_ != null ? part.gpu_ : assemblyPart.gpu_;
+
+                if (cpu != null && mb != null && cpu.socketid != mb.socketid)
+                {
+                    MessageBox.Show("Процессор и материнская плата имеют несовместимые сокеты.", "Сборка ПК",
+                        MessageBoxButton.OK, MessageBoxImage.Information);
+                    return;
+                }
+                if (cpu != null && cooler != null && !cooler.socketprocessorcooler_.Any(s => s.socketid == cpu.socketid))
+                {
+                    MessageBox.Show("Процессор и кулер имеют несовместимые сокеты.", "Сборка ПК",
+                        MessageBoxButton.OK, MessageBoxImage.Information);
+                    return;
+                }
+                if (cooler != null && mb != null && !cooler.socketprocessorcooler_.Any(s => s.socketid == mb.socketid))
+                {
+                    MessageBox.Show("Кулер и материнская плата имеют несовместимые сокеты.", "Сборка ПК",
+                        MessageBoxButton.OK, MessageBoxImage.Information);
+                    return;
+                }
+                if  (mb != null && pccase != null && !pccase.boardformfactorcase_.Any(b => b.formfactorid == mb.formfactorid))
+                {
+                    MessageBox.Show("Материнская плата и корпус имеют несовместимые форм-факторы.", "Сборка ПК",
+                        MessageBoxButton.OK, MessageBoxImage.Information);
+                    return;
+                }
+                if (mb != null && ram != null && mb.memorytypeid != ram.memorytypeid)
+                {
+                    MessageBox.Show("Материнская плата и оперативная память имеют несовместимые типы памяти.", "Сборка ПК",
+                        MessageBoxButton.OK, MessageBoxImage.Information);
+                    return;
+                }
+                if (psu != null && gpu != null && psu.power < gpu.recommendpower)
+                {
+                    MessageBox.Show("Блок питания и видеокарта имеют несовместимую мощность.", "Сборка ПК",
+                        MessageBoxButton.OK, MessageBoxImage.Information);
+                    return;
+                }
+            }
+
+            _assemblyParts.Add(part);
+            UpdateTotalPrice();
+        }
+
+        private void UpdateTotalPrice()
+        {
+            decimal totalPrice = 0;
+            foreach (var part in _assemblyParts)
+                totalPrice += part.price;
+
+            TotalPriceTextBlock.Text = "Общая стоимость: " + totalPrice.ToString("N0") + " ₽";
+        }
+
+        private void RemoveFromAssembly_Click(object sender, RoutedEventArgs e)
+        {
+            var button = sender as Button;
+            if (button == null) return;
+            var part = button.DataContext as basepart_;
+            if (part == null) return;
+            _assemblyParts.Remove(part);
+            UpdateTotalPrice();
+        }
     }
 }

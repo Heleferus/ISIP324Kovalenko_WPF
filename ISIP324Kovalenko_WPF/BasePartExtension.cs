@@ -14,18 +14,35 @@ namespace ISIP324Kovalenko_WPF
             {
                 if (cpu_ != null)
                     return $"Процессор | Сокет: {cpu_.socket_?.name}";
+
                 if (gpu_ != null)
-                    return $"Видеокарта | Интерфейс: {gpu_.gpuinterface_?.name}";
+                    return $"Видеокарта | Реком. БП: {gpu_.recommendpower} Вт";
+
                 if (motherboard_ != null)
-                    return $"Мат. плата | Сокет: {motherboard_.socket_?.name}";
+                    return $"Мат. плата | Сокет: {motherboard_.socket_?.name} | Форм-фактор: {motherboard_.formfactor_?.name} | Память: {motherboard_.memorytype_?.name}";
+
                 if (ram_ != null)
                     return $"ОЗУ | Тип памяти: {ram_.memorytype_?.name}";
+
                 if (powersupply_ != null)
-                    return $"БП | Сертификат: {powersupply_.certificate_?.name}";
+                    return $"БП | Мощность: {powersupply_.power} Вт";
+
                 if (case_ != null)
-                    return $"Корпус | Размер: {case_.casesize_?.name}";
+                {
+                    var formFactors = string.Join(", ", case_.boardformfactorcase_
+                        .Where(b => b.formfactor_ != null)
+                        .Select(b => b.formfactor_.name));
+                    return $"Корпус | Форм-факторы: {formFactors}";
+                }
+
                 if (processorcooler_ != null)
-                    return $"Кулер | Вентилятор: {processorcooler_.fandimension_?.name}";
+                {
+                    var sockets = string.Join(", ", processorcooler_.socketprocessorcooler_
+                        .Where(s => s.socket_ != null)
+                        .Select(s => s.socket_.name));
+                    return $"Кулер | Сокеты: {sockets}";
+                }
+
                 if (storagedevice_ != null)
                     return $"Накопитель | Тип: {storagedevice_.storagedevicetype_?.name}";
 
