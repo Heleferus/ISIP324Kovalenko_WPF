@@ -1,4 +1,5 @@
-﻿using System;
+﻿using ISIP324Kovalenko_WPF.Pagess;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -32,7 +33,7 @@ namespace ISIP324Kovalenko_WPF
 
         private void MenuItem_Click_1(object sender, RoutedEventArgs e)
         {
-            MainFrame.Navigate(new Uri("Pagess/SavedConfigsPage.xaml", UriKind.Relative));
+            MainFrame.Navigate(new SavedConfigsPage());
         }
     }
 }

@@ -29,17 +29,13 @@ namespace ISIP324Kovalenko_WPF
 
                 if (case_ != null)
                 {
-                    var formFactors = string.Join(", ", case_.boardformfactorcase_
-                        .Where(b => b.formfactor_ != null)
-                        .Select(b => b.formfactor_.name));
+                    var formFactors = string.Join(", ", case_.boardformfactorcase_.Where(b => b.formfactor_ != null).Select(b => b.formfactor_.name));
                     return $"Корпус | Форм-факторы: {formFactors}";
                 }
 
                 if (processorcooler_ != null)
                 {
-                    var sockets = string.Join(", ", processorcooler_.socketprocessorcooler_
-                        .Where(s => s.socket_ != null)
-                        .Select(s => s.socket_.name));
+                    var sockets = string.Join(", ", processorcooler_.socketprocessorcooler_.Where(s => s.socket_ != null).Select(s => s.socket_.name));
                     return $"Кулер | Сокеты: {sockets}";
                 }
 
@@ -48,6 +44,26 @@ namespace ISIP324Kovalenko_WPF
 
                 return string.Empty;
             }
+        }
+
+    }
+
+    public partial class assembly_
+    {
+        public decimal TotalPrice
+        {
+           get
+           {
+               if (partassembly_ == null)
+                  return 0;
+
+               return partassembly_.Where(part => part.basepart_ != null).Sum(part => part.basepart_.price);
+           }
+        }
+
+        public int PartsCount
+        {
+            get { return partassembly_ == null ? 0 : partassembly_.Count; }
         }
     }
 }
