@@ -100,6 +100,13 @@ namespace ISIP324Kovalenko_WPF.Pagess
 
         private void SaveBuildButton_Click(object sender, RoutedEventArgs e)
         {
+            if (_assemblyParts.Count == 0)
+            {
+                MessageBox.Show("Сборка пуста. Добавьте комплектующие перед сохранением.", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
+                return;
+            }
+            var saveWindow = new Windows.SaveAssmeblyWindow();
+            saveWindow.ShowDialog();
         }
 
         private void AddInAssembly_Click(object sender, RoutedEventArgs e)
