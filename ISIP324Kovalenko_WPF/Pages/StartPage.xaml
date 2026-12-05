@@ -9,6 +9,9 @@
       Title="StartPage">
 
     <Grid>
-        
+       <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+            <TextBlock Text="Йоу" HorizontalAlignment="Center" FontSize="36" FontWeight="Bold" Margin="0,0,0,20"/>
+            <Button Content="Начинай, йоу" Width="200" Height="50" Click="StartGame_Click"/>
+        </StackPanel>
     </Grid>
 </Page>

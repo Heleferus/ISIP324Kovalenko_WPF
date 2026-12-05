@@ -9,6 +9,9 @@
       Title="GameOverPage">
 
     <Grid>
-        
+       <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+            <TextBlock Text="Ты проиграл, йоу" HorizontalAlignment="Center" FontSize="36" FontWeight="Bold" Margin="0,0,0,20"/>
+            <Button Content="Уходи с позором" Width="200" Height="50" Click="RestartGame_Click"/>
+        </StackPanel>
     </Grid>
 </Page>

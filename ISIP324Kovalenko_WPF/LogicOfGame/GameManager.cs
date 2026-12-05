@@ -8,5 +8,6 @@ namespace ISIP324Kovalenko_WPF.LogicOfGame
 {
     internal class GameManager
     {
+
     }
 }

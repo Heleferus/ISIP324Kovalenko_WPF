@@ -66,6 +66,7 @@
     <Compile Include="LogicOfGame\EnemyFactory.cs" />
     <Compile Include="LogicOfGame\GameManager.cs" />
     <Compile Include="LogicOfGame\ItemFactory.cs" />
+    <Compile Include="LogicOfGame\ObservableObject.cs" />
     <Compile Include="LogicOfGame\RandomHelper.cs" />
     <Compile Include="MainWindow.xaml.cs">
       <DependentUpon>MainWindow.xaml</DependentUpon>
@@ -142,8 +143,18 @@
   <ItemGroup>
     <None Include="App.config" />
   </ItemGroup>
+  <ItemGroup />
   <ItemGroup>
-    <Folder Include="Images\" />
+    <Resource Include="Images\ArchimageC++.jpg" />
+    <Resource Include="Images\goblin.jpg" />
+    <Resource Include="Images\Kowalski.jpg" />
+    <Resource Include="Images\mage.jpg" />
+    <Resource Include="Images\PestovC--.jpg" />
+    <Resource Include="Images\Skeleton.jpg" />
+    <Resource Include="Images\VVG.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Images\Chest.jpg" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>
