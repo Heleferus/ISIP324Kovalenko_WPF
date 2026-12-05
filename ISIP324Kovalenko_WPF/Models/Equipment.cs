@@ -6,7 +6,10 @@ using System.Threading.Tasks;
 
 namespace ISIP324Kovalenko_WPF.Models
 {
-    internal class Equipment
+    public class Equipment : Item
     {
+      public int Defense { get; set; }
+      public override string StatDescription => $"Защита: {Defense}";
+
     }
 }

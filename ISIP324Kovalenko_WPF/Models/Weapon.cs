@@ -6,7 +6,10 @@ using System.Threading.Tasks;
 
 namespace ISIP324Kovalenko_WPF.Models
 {
-    internal class Weapon
+    public class Weapon : Item
     {
+        public int Damage { get; set; }
+        public decimal CritChance { get; set; }
+        public override string StatDescription => $"Урон: {Damage}, Крит.шанс: {CritChance}%";
     }
 }

@@ -6,7 +6,8 @@ using System.Threading.Tasks;
 
 namespace ISIP324Kovalenko_WPF.LogicOfGame
 {
-    internal class RandomHelper
+    public static class RandomHelper
     {
+        public static Random rnd = new Random();
     }
 }

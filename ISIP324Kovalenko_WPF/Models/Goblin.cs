@@ -1,12 +1,10 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
-namespace ISIP324Kovalenko_WPF.Models
+﻿namespace ISIP324Kovalenko_WPF.Models
 {
-    internal class Goblin
+    public class Goblin : Enemy
     {
+        public Goblin() : base("Гоблин", 30, 12, 3, "/Images/goblin.jpg")
+        {
+            CritChance = 20;
+        }
     }
 }

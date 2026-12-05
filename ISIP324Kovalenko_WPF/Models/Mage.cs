@@ -1,12 +1,10 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
-namespace ISIP324Kovalenko_WPF.Models
+﻿namespace ISIP324Kovalenko_WPF.Models
 {
-    internal class Mage
+    public class Mage : Enemy
     {
+        public Mage() : base("Маг", 25, 15, 2, "/Images/mage.jpg")
+        {
+            FreezeChance = 15;
+        }
     }
 }
