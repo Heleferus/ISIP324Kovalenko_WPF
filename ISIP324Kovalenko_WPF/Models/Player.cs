@@ -49,7 +49,16 @@ namespace ISIP324Kovalenko_WPF.Models
             get => _health;
             set
             {
-                int newHealth = Math.Max(0, Math.Min(value, MaxHealth));
+                int newHealth = value;
+                if (newHealth < 0)
+                {
+                    newHealth = 0;
+                }
+                else if (newHealth > MaxHealth)
+                {
+                    newHealth = MaxHealth;
+                }
+
                 if (_health != newHealth)
                 {
                     _health = newHealth;
@@ -98,23 +107,61 @@ namespace ISIP324Kovalenko_WPF.Models
                 return 5;
             }
 
-            int damage = Math.Max(0, Weapon.Damage);
-            decimal critChance = Math.Max(0, Math.Min(100, Weapon.CritChance));
-            return RandomHelper.rnd.Next(0, 100) < critChance ? damage * 2 : damage;
+            int damage = Weapon.Damage;
+            if (damage < 0)
+            {
+                damage = 0;
+            }
+
+            decimal critChance = Weapon.CritChance;
+            if (critChance < 0m)
+            {
+                critChance = 0m;
+            }
+            else if (critChance > 1m)
+            {
+                critChance = 1m;
+            }
+
+            return (decimal)RandomHelper.rnd.NextDouble() < critChance ? damage * 2 : damage;
         }
 
         public string TakeDamage(int damage, bool ignoreDefense)
         {
-            int effectiveDamage = Math.Max(0, damage);
-            if (!ignoreDefense && Equipment != null)
+            int effectiveDamage = damage;
+            if (effectiveDamage < 0)
             {
-                effectiveDamage = Math.Max(0, effectiveDamage - Equipment.Defense);
+                effectiveDamage = 0;
             }
 
-            if (IsDefending)
+            bool wasDefending = IsDefending;
+            if (wasDefending)
             {
-                effectiveDamage = (effectiveDamage + 1) / 2;
                 IsDefending = false;
+                if (RandomHelper.rnd.NextDouble() < 0.4)
+                {
+                    return "Игрок уклонился от атаки.";
+                }
+            }
+
+            if (!ignoreDefense && Equipment != null)
+            {
+                effectiveDamage -= Equipment.Defense;
+                if (effectiveDamage < 0)
+                {
+                    effectiveDamage = 0;
+                }
+
+                if (wasDefending)
+                {
+                    int blockPercent = RandomHelper.rnd.Next(70, 101);
+                    int blockedDamage = Equipment.Defense * blockPercent / 100;
+                    effectiveDamage -= blockedDamage;
+                    if (effectiveDamage < 0)
+                    {
+                        effectiveDamage = 0;
+                    }
+                }
             }
 
             Health -= effectiveDamage;

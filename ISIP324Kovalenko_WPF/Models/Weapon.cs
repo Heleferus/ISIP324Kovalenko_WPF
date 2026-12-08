@@ -8,8 +8,15 @@ namespace ISIP324Kovalenko_WPF.Models
 {
     public class Weapon : Item
     {
+        public Weapon(int damage, decimal critChance, string name)
+        {
+            Damage = damage;
+            CritChance = critChance;
+            Name = name;
+        }
+
         public int Damage { get; set; }
         public decimal CritChance { get; set; }
-        public override string StatDescription => $"Урон: {Damage}, Крит.шанс: {CritChance}%";
+        public override string StatDescription => $"Урон: {Damage}, крит. шанс: {CritChance * 100}%";
     }
 }

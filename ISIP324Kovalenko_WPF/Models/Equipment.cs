@@ -11,5 +11,11 @@ namespace ISIP324Kovalenko_WPF.Models
       public int Defense { get; set; }
       public override string StatDescription => $"Защита: {Defense}";
 
+       public Equipment(int defense, string name)
+        {
+            Defense = defense;
+            Name = name;
+        }
+
     }
 }

@@ -31,7 +31,16 @@ namespace ISIP324Kovalenko_WPF.Models
             get => _health;
             set
             {
-                int newHealth = Math.Max(0, Math.Min(value, MaxHealth));
+                int newHealth = value;
+                if (newHealth < 0)
+                {
+                    newHealth = 0;
+                }
+                else if (newHealth > MaxHealth)
+                {
+                    newHealth = MaxHealth;
+                }
+
                 if (_health != newHealth)
                 {
                     _health = newHealth;
@@ -42,9 +51,19 @@ namespace ISIP324Kovalenko_WPF.Models
 
         public string TakeDamage(int damage)
         {
-            int effectiveDamage = (int)Math.Round(
-                Math.Max(0m, Math.Max(0, damage) - Defense),
-                MidpointRounding.AwayFromZero);
+            int nonNegativeDamage = damage;
+            if (nonNegativeDamage < 0)
+            {
+                nonNegativeDamage = 0;
+            }
+
+            decimal damageAfterDefense = nonNegativeDamage - Defense;
+            if (damageAfterDefense < 0m)
+            {
+                damageAfterDefense = 0m;
+            }
+
+            int effectiveDamage = (int)(damageAfterDefense + 0.5m);
             Health -= effectiveDamage;
 
             return Health == 0 ? $"{Name} повержен!" : $"{Name} получил {effectiveDamage} урона (HP: {Health})";
@@ -58,13 +77,31 @@ namespace ISIP324Kovalenko_WPF.Models
             }
 
             int damage = Damage;
-            decimal critChance = Math.Max(0, Math.Min(100, CritChance));
+            decimal critChance = CritChance;
+            if (critChance < 0m)
+            {
+                critChance = 0m;
+            }
+            else if (critChance > 100m)
+            {
+                critChance = 100m;
+            }
+
             if (RandomHelper.rnd.Next(0, 100) < critChance)
             {
                 damage *= 2;
             }
 
-            decimal freezeChance = Math.Max(0, Math.Min(100, FreezeChance));
+            decimal freezeChance = FreezeChance;
+            if (freezeChance < 0m)
+            {
+                freezeChance = 0m;
+            }
+            else if (freezeChance > 100m)
+            {
+                freezeChance = 100m;
+            }
+
             if (RandomHelper.rnd.Next(0, 100) < freezeChance)
             {
                 player.IsFrozen = true;
