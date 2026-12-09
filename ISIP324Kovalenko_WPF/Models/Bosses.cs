@@ -2,8 +2,7 @@
 {
     public abstract class Boss : Enemy
     {
-        protected Boss(string name, int maxHealth, int damage, decimal defense, string imagePath)
-            : base(name, maxHealth, damage, defense, imagePath)
+        protected Boss(string name, int maxHealth, int damage, decimal defense, string imagePath) : base(name, maxHealth, damage, defense, imagePath)
         {
         }
     }

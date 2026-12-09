@@ -109,7 +109,12 @@ namespace ISIP324Kovalenko_WPF.LogicOfGame
 
         public void StartGame()
         {
-            SetPlayer(new Player());
+            var player = new Player
+            {
+                Weapon = new Weapon(10, 0.1m, "Обычный меч"),
+                Equipment = new Equipment(5, "Обычная броня")
+            };
+            SetPlayer(player);
             Enemies.Clear();
             Logs.Clear();
             FoundItem = null;
@@ -148,7 +153,13 @@ namespace ISIP324Kovalenko_WPF.LogicOfGame
             }
 
             Enemy target = SelectedEnemy;
-            AddLog(target.TakeDamage(Player.CalculateDamage()));
+            int damage = Player.CalculateDamage(out bool isCritical);
+            if (isCritical)
+            {
+                AddLog("Игрок наносит критический удар! Урон увеличен вдвое.");
+            }
+
+            AddLog(target.TakeDamage(damage));
             if (target.Health == 0)
             {
                 Enemies.Remove(target);
@@ -267,9 +278,7 @@ namespace ISIP324Kovalenko_WPF.LogicOfGame
                 return true;
             }
 
-            FoundItem = itemType == 1
-                ? (Item)ItemFactory.GetRandomWeapon()
-                : ItemFactory.GetRandomEquipment();
+            FoundItem = itemType == 1  ? (Item)ItemFactory.GetRandomWeapon() : ItemFactory.GetRandomEquipment();
             CurrentItem = FoundItem is Weapon ? (Item)Player.Weapon : Player.Equipment;
             RoomType = GameRoomType.Chest;
             AddLog($"Найден сундук с предметом: {FoundItem.Name}. Выберите, взять его или оставить.");

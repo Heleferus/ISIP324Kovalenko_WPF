@@ -102,6 +102,12 @@ namespace ISIP324Kovalenko_WPF.Models
 
         public int CalculateDamage()
         {
+            return CalculateDamage(out _);
+        }
+
+        public int CalculateDamage(out bool isCritical)
+        {
+            isCritical = false;
             if (Weapon == null)
             {
                 return 5;
@@ -123,11 +129,20 @@ namespace ISIP324Kovalenko_WPF.Models
                 critChance = 1m;
             }
 
-            return (decimal)RandomHelper.rnd.NextDouble() < critChance ? damage * 2 : damage;
+            isCritical = (decimal)RandomHelper.rnd.NextDouble() < critChance;
+            return isCritical ? damage * 2 : damage;
         }
 
         public string TakeDamage(int damage, bool ignoreDefense)
         {
+            return TakeDamage(damage, ignoreDefense, out _, out _, out _);
+        }
+
+        public string TakeDamage(int damage, bool ignoreDefense, out bool dodged, out int blockedDamage, out int blockPercent)
+        {
+            dodged = false;
+            blockedDamage = 0;
+            blockPercent = 0;
             int effectiveDamage = damage;
             if (effectiveDamage < 0)
             {
@@ -140,6 +155,7 @@ namespace ISIP324Kovalenko_WPF.Models
                 IsDefending = false;
                 if (RandomHelper.rnd.NextDouble() < 0.4)
                 {
+                    dodged = true;
                     return "Игрок уклонился от атаки.";
                 }
             }
@@ -154,8 +170,8 @@ namespace ISIP324Kovalenko_WPF.Models
 
                 if (wasDefending)
                 {
-                    int blockPercent = RandomHelper.rnd.Next(70, 101);
-                    int blockedDamage = Equipment.Defense * blockPercent / 100;
+                    blockPercent = RandomHelper.rnd.Next(70, 101);
+                    blockedDamage = Equipment.Defense * blockPercent / 100;
                     effectiveDamage -= blockedDamage;
                     if (effectiveDamage < 0)
                     {

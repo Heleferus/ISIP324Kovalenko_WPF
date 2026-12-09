@@ -76,6 +76,7 @@ namespace ISIP324Kovalenko_WPF.Models
                 throw new ArgumentNullException(nameof(player));
             }
 
+            var attackEvents = new System.Collections.Generic.List<string>();
             int damage = Damage;
             decimal critChance = CritChance;
             if (critChance < 0m)
@@ -90,6 +91,7 @@ namespace ISIP324Kovalenko_WPF.Models
             if (RandomHelper.rnd.Next(0, 100) < critChance)
             {
                 damage *= 2;
+                attackEvents.Add($"{Name} наносит критический удар! Урон увеличен до {damage}.");
             }
 
             decimal freezeChance = FreezeChance;
@@ -102,12 +104,32 @@ namespace ISIP324Kovalenko_WPF.Models
                 freezeChance = 100m;
             }
 
-            if (RandomHelper.rnd.Next(0, 100) < freezeChance)
+            bool freezesPlayer = RandomHelper.rnd.Next(0, 100) < freezeChance;
+            if (IgnoreDefense)
             {
-                player.IsFrozen = true;
+                attackEvents.Add($"{Name} игнорирует защиту игрока.");
             }
 
-            return player.TakeDamage(damage, IgnoreDefense);
+            string damageResult = player.TakeDamage(damage, IgnoreDefense, out bool dodged, out int blockedDamage, out int blockPercent);
+            if (dodged)
+            {
+                attackEvents.Add(damageResult);
+                return string.Join(Environment.NewLine, attackEvents);
+            }
+
+            if (freezesPlayer)
+            {
+                player.IsFrozen = true;
+                attackEvents.Add($"{Name} заморозил игрока! Игрок пропустит следующий ход.");
+            }
+
+            if (blockPercent > 0)
+            {
+                attackEvents.Add($"Игрок заблокировал {blockedDamage} урона ({blockPercent}% защиты).");
+            }
+
+            attackEvents.Add(damageResult);
+            return string.Join(Environment.NewLine, attackEvents);
         }
     }
 }

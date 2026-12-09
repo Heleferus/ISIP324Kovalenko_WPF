@@ -1,28 +1,35 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using ISIP324Kovalenko_WPF.LogicOfGame;
 using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
-using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Navigation;
-using System.Windows.Shapes;
 
 namespace ISIP324Kovalenko_WPF.Pages
 {
-    /// <summary>
-    /// Логика взаимодействия для ChestPage.xaml
-    /// </summary>
     public partial class ChestPage : Page
     {
         public ChestPage()
         {
             InitializeComponent();
+        }
+
+        public ChestPage(GameManager gameManager) : this()
+        {
+            DataContext = gameManager;
+        }
+
+        private void Take_Click(object sender, RoutedEventArgs e)
+        {
+            if (DataContext is GameManager manager)
+            {
+                manager.TakeFoundItem();
+            }
+        }
+
+        private void Skip_Click(object sender, RoutedEventArgs e)
+        {
+            if (DataContext is GameManager manager)
+            {
+                manager.SkipFoundItem();
+            }
         }
     }
 }

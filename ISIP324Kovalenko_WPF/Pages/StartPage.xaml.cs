@@ -1,28 +1,28 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using ISIP324Kovalenko_WPF.LogicOfGame;
 using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
-using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Navigation;
-using System.Windows.Shapes;
 
 namespace ISIP324Kovalenko_WPF.Pages
 {
-    /// <summary>
-    /// Логика взаимодействия для StartPage.xaml
-    /// </summary>
     public partial class StartPage : Page
     {
-        public StartPage()
+        private readonly GameManager _gameManager;
+
+        public StartPage() : this(new GameManager())
+        {
+        }
+
+        public StartPage(GameManager gameManager)
         {
             InitializeComponent();
+            _gameManager = gameManager;
+            DataContext = _gameManager;
+        }
+
+        private void StartGame_Click(object sender, RoutedEventArgs e)
+        {
+            _gameManager.StartGame();
+            NavigationService.Navigate(new GamePage(_gameManager));
         }
     }
 }

@@ -9,7 +9,7 @@ namespace ISIP324Kovalenko_WPF.LogicOfGame
 {
     public class ItemFactory
     {
-        private static readonly List<Models.Weapon> weapons = new List<Models.Weapon>
+        private static List<Models.Weapon> weapons = new List<Models.Weapon>
         {
             new Models.Weapon(10, 0.1m, "Обычный меч"),
             new Models.Weapon(15, 0.15m, "РУСкий топор"),
@@ -24,7 +24,7 @@ namespace ISIP324Kovalenko_WPF.LogicOfGame
             new Models.Weapon(100, 0.99m, "Пёся")
         };
 
-        private static readonly List<Models.Equipment> equipments = new List<Models.Equipment>
+        private static List<Models.Equipment> equipments = new List<Models.Equipment>
         {
             new Equipment(5, "Обычная броня"),
             new Equipment(10, "Коcоворотка"),
@@ -51,9 +51,7 @@ namespace ISIP324Kovalenko_WPF.LogicOfGame
 
         public static Models.Item GetRandomItem()
         {
-            return RandomHelper.rnd.Next(2) == 0
-                ? (Models.Item)GetRandomWeapon()
-                : GetRandomEquipment();
+            return RandomHelper.rnd.Next(2) == 0 ? (Models.Item)GetRandomWeapon() : GetRandomEquipment();
         }
     }
 }
