@@ -1,0 +1,107 @@
+﻿<Page x:Class="ISIP324Kovalenko_WPF.Pagess.StartPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:local="clr-namespace:ISIP324Kovalenko_WPF.Pagess"
+      mc:Ignorable="d" 
+      d:DesignHeight="450" d:DesignWidth="800"
+      Title="StartPage">
+
+    <Grid Margin="32">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <Grid Grid.Row="0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+
+            <StackPanel>
+                <TextBlock Text="Запись на услуги" FontSize="28" FontWeight="Bold" Foreground="Black" />
+            </StackPanel>
+        </Grid>
+
+        <Border Grid.Row="1" Margin="0,24,0,16" Padding="18" Background="White" BorderBrush="White" BorderThickness="1">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="220" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Margin="0,0,12,0">
+                    <TextBlock Text="Тип услуги" Margin="0,0,0,6" FontWeight="SemiBold" />
+                    <ComboBox x:Name="ServiceFilter" DisplayMemberPath="ServiceName" SelectionChanged="Filters_Changed" />
+                </StackPanel>
+
+                <StackPanel Grid.Column="1" Margin="0,0,12,0">
+                    <TextBlock Text="Мастер" Margin="0,0,0,6" FontWeight="SemiBold" />
+                    <ComboBox x:Name="MasterFilter" SelectionChanged="Filters_Changed">
+                        <ComboBox.ItemTemplate>
+                            <DataTemplate>
+                                <TextBlock>
+                                    <Run Text="{Binding LastName}" />
+                                    <Run Text="{Binding FirstName}" />
+                                    <Run Text="{Binding MiddleName}" />
+                                </TextBlock>
+                            </DataTemplate>
+                        </ComboBox.ItemTemplate>
+                    </ComboBox>
+                </StackPanel>
+
+                <StackPanel Grid.Column="2">
+                    <TextBlock Text="Дата" Margin="0,0,0,6" FontWeight="SemiBold" />
+                    <DatePicker x:Name="DateFilter" SelectedDateChanged="DateFilter_SelectedDateChanged" />
+                </StackPanel>
+
+                <Button Grid.Column="3" Content="Сбросить" Margin="12,22,0,0" Padding="12,7" VerticalAlignment="Top" Click="ResetFilters_Click" />
+            </Grid>
+        </Border>
+
+        <Border Grid.Row="2"  BorderThickness="1">
+            <ScrollViewer VerticalScrollBarVisibility="Auto">
+                <ItemsControl x:Name="AppointmentsList" Margin="14">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Border Margin="0,0,0,10" Padding="16" Background="White" BorderThickness="1">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+
+                                    <StackPanel>
+                                        <TextBlock Text="{Binding ServiceType.ServiceName}" FontSize="17" FontWeight="SemiBold" />
+                                        <TextBlock Margin="0,5,0,0" Foreground="Gray">
+                                            <Run Text="Мастер: " />
+                                            <Run Text="{Binding User1.LastName}" />
+                                            <Run Text="{Binding User1.FirstName}" />
+                                        </TextBlock>
+                                        <TextBlock Margin="0,4,0,0">
+                                            <Run Text="Дата и время: " />
+                                            <Run Text="{Binding AppointmentDateTime, StringFormat='{}{0:dd.MM.yyyy HH:mm}'}" />
+                                        </TextBlock>
+                                        <TextBlock Margin="0,4,0,0" Foreground="LightGreen">
+                                            <Run Text="Цена: " />
+                                            <Run Text="{Binding ServicePriceAtBooking, StringFormat='{}{0:N0} ₽'}" />
+                                        </TextBlock>
+                                    </StackPanel>
+
+                                    <Button Grid.Column="1" Content="Выбрать" Padding="16,8" VerticalAlignment="Center" Tag="{Binding}" Click="SelectAppointment_Click" />
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </ScrollViewer>
+        </Border>
+
+        <TextBlock x:Name="EmptyText"  Grid.Row="2" Text="Свободных записей нет" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="16" Foreground="Gray" Visibility="Collapsed" />
+    </Grid>
+</Page>
