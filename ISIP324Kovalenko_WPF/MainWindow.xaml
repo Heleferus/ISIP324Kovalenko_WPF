@@ -4,7 +4,7 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         mc:Ignorable="d"
-        Title="Салон и магазин космическая ложа"
+        Title="Космическая ложа"
         Height="760"
         Width="1180"
         MinHeight="600"
@@ -21,12 +21,13 @@
 
     <Grid>
         <Grid.RowDefinitions>
-            <RowDefinition Height="76" />
+            <RowDefinition Height="Auto" />
             <RowDefinition Height="*" />
         </Grid.RowDefinitions>
 
         <Border Grid.Row="0" Background="White" BorderBrush="White" BorderThickness="0,0,0,1">
-            <Grid Margin="32,0">
+            <Grid Margin="22,10">
+                <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="Auto" />
                     <ColumnDefinition Width="*" />
@@ -34,14 +35,23 @@
                 </Grid.ColumnDefinitions>
 
                 <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
-                    <TextBlock Text="КОСМИЧЕСКАЯ" Foreground="DarkBlue" FontSize="23" FontWeight="Bold" />
+                    <TextBlock Text="КОСМИЧЕСКАЯ" Margin="0,0,6,0" Foreground="DarkBlue" FontSize="23" FontWeight="Bold" />
                     <TextBlock Text="ЛОЖА" Foreground="HotPink" FontSize="23" FontWeight="Bold" />
                 </StackPanel>
 
-                <Menu x:Name="MainMenu" Grid.Column="1" VerticalAlignment="Center" HorizontalAlignment="Left" Background="Transparent" BorderThickness="0" />
+                <Menu x:Name="MainMenu" Grid.Row="1" Grid.ColumnSpan="3" Margin="0,6,0,0" VerticalAlignment="Center" HorizontalAlignment="Left" Background="Transparent" BorderThickness="0">
+                    <MenuItem x:Name="StartMenu" Header="Главная" Click="Start_Click" />
+                    <MenuItem x:Name="ReservationMenu" Header="Записаться" Click="Reservation_Click" />
+                    <MenuItem x:Name="GoodsMenu" Header="Косметика" Click="Goods_Click" />
+                    <MenuItem x:Name="CartMenu" Header="Корзина" Click="Cart_Click" />
+                    <MenuItem x:Name="AccountMenu" Header="Личный кабинет" Click="Account_Click" />
+                    <MenuItem x:Name="MasterMenu" Header="Мои записи" Click="Master_Click" />
+                    <MenuItem x:Name="ManagerMenu" Header="Панель менеджера" Click="Manager_Click" />
+                    <MenuItem x:Name="AdminMenu" Header="Пользователи" Click="Admin_Click" />
+                </Menu>
 
                 <StackPanel x:Name="AuthPanel"  Grid.Column="2"  Orientation="Horizontal" VerticalAlignment="Center">
-                    <TextBlock x:Name="CurrentUserText" Margin="0,0,12,0" VerticalAlignment="Center" Foreground="#334155" />
+                    <TextBlock x:Name="CurrentUserText" MaxWidth="300" TextTrimming="CharacterEllipsis" Margin="0,0,12,0" VerticalAlignment="Center" Foreground="#334155" />
                     <Button x:Name="BackButton" Content="Назад" Padding="14,7" Margin="0,0,8,0" Click="BackButton_Click" />
                     <Button x:Name="LoginButton" Content="Войти" Padding="14,7" Click="LoginButton_Click" />
                     <Button x:Name="LogoutButton" Content="Выйти" Padding="14,7" Visibility="Collapsed" Click="LogoutButton_Click" />
@@ -49,7 +59,7 @@
             </Grid>
         </Border>
 
-        <Frame Grid.Row="1" x:Name="MainFrame" NavigationUIVisibility="Hidden" Source="Pagess/StartPage.xaml" Background="White" />
+        <Frame x:Name="MainFrame" Grid.Row="1" NavigationUIVisibility="Hidden" JournalOwnership="OwnsJournal" Navigated="MainFrame_Navigated" Background="White" />
 
     </Grid>
 </Window>

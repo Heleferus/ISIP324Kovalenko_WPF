@@ -43,8 +43,8 @@
                                         </StackPanel>
                                     </Border>
                                     <DataTemplate.Triggers>
-                                        <DataTrigger Binding="{Binding IsCancelled}" Value="True"><Setter TargetName="AppointmentStatusText" Property="TextBlock.Text" Value="Отменена" /><Setter TargetName="AppointmentStatusText" Property="TextBlock.Foreground" Value="Firebrick" /></DataTrigger>
-                                        <DataTrigger Binding="{Binding IsCompleted}" Value="True"><Setter TargetName="AppointmentStatusText" Property="TextBlock.Text" Value="Выполнена" /><Setter TargetName="AppointmentStatusText" Property="TextBlock.Foreground" Value="Green" /></DataTrigger>
+                                        <DataTrigger Binding="{Binding Status}" Value="3"><Setter TargetName="AppointmentStatusText" Property="TextBlock.Text" Value="Отменена" /><Setter TargetName="AppointmentStatusText" Property="TextBlock.Foreground" Value="Firebrick" /></DataTrigger>
+                                        <DataTrigger Binding="{Binding Status}" Value="2"><Setter TargetName="AppointmentStatusText" Property="TextBlock.Text" Value="Выполнена" /><Setter TargetName="AppointmentStatusText" Property="TextBlock.Foreground" Value="Green" /></DataTrigger>
                                     </DataTemplate.Triggers>
                                 </DataTemplate>
                             </ItemsControl.ItemTemplate>
@@ -94,8 +94,7 @@
                                         </StackPanel>
                                     </Border>
                                     <DataTemplate.Triggers>
-                                        <DataTrigger Binding="{Binding IsCancelled}" Value="True">
-                                            <Setter TargetName="OrderStatusText" Property="TextBlock.Text" Value="Отменён" /><Setter TargetName="OrderStatusText" Property="TextBlock.Foreground" Value="Firebrick" /></DataTrigger>
+                                        
                                         <DataTrigger Binding="{Binding IsClosed}" Value="True">
                                             <Setter TargetName="OrderStatusText" Property="TextBlock.Text" Value="Выдан" /><Setter TargetName="OrderStatusText" Property="TextBlock.Foreground" Value="Green" /></DataTrigger>
                                     </DataTemplate.Triggers>

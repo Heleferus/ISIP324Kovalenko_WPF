@@ -1,36 +1,58 @@
 ﻿using System;
-using System.Collections.Generic;
 using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Navigation;
 
 namespace ISIP324Kovalenko_WPF.Pagess
 {
     public partial class ReservationPage : Page
     {
-        private readonly string serviceName;
-        private readonly int? masterId;
+        private ServiceType service;
+        private User master;
 
-        public ReservationPage()
+        public ReservationPage(ServiceType selectedService = null, User selectedMaster = null)
         {
             InitializeComponent();
-            SelectionText.Text = "Выберите свободное время для записи или уточните дату.";
+            service = selectedService;
+            master = selectedMaster;
+
+            if (service != null && master != null)
+                SelectionText.Text = service.ServiceName + " — " + master.LastName + " " + master.FirstName;
+            else
+                SelectionText.Text = "Все услуги и мастера";
+
             LoadAppointments();
         }
 
-        public ReservationPage(string selectedServiceName, int selectedMasterId) : this()
+        private void LoadAppointments()
         {
-            serviceName = selectedServiceName;
-            masterId = selectedMasterId;
-            SelectionText.Text = string.Format("Услуга: {0}. Выберите дату или просмотрите все ближайшие слоты.", serviceName);
-            LoadAppointments();
+            DateTime now = DateTime.Now;
+            var appointments = Core.Context.Appointment
+                .Where(a => a.Status == 0 && a.AppointmentDateTime >= now);
+
+            if (service != null && master != null)
+            {
+                appointments = appointments.Where(a => a.ServiceTypeId == service.Id && a.MasterId == master.Id);
+            }
+
+            if (DateFilter.SelectedDate != null)
+            {
+                DateTime day = DateFilter.SelectedDate.Value.Date;
+                DateTime nextDay = day.AddDays(1);
+                appointments = appointments.Where(a => a.AppointmentDateTime >= day && a.AppointmentDateTime < nextDay);
+            }
+
+            AppointmentsList.ItemsSource = appointments.OrderBy(a => a.AppointmentDateTime).ToList();
+
+            if (AppointmentsList.Items.Count == 0)
+                EmptyText.Visibility = Visibility.Visible;
+            else
+                EmptyText.Visibility = Visibility.Collapsed;
         }
 
         private void DateFilter_SelectedDateChanged(object sender, SelectionChangedEventArgs e)
         {
-            if (!string.IsNullOrWhiteSpace(serviceName) && masterId.HasValue)
-                LoadAppointments();
+            LoadAppointments();
         }
 
         private void ResetDateButton_Click(object sender, RoutedEventArgs e)
@@ -38,36 +60,17 @@ namespace ISIP324Kovalenko_WPF.Pagess
             DateFilter.SelectedDate = null;
         }
 
-        private void LoadAppointments()
-        {
-            DateTime now = DateTime.Now;
-            var query = Core.Context.Appointment.Where(appointment => !appointment.IsBooked && !appointment.IsCancelled && !appointment.IsCompleted && appointment.AppointmentDateTime >= now);
-
-            if (masterId.HasValue)
-                query = query.Where(appointment => appointment.MasterId == masterId.Value);
-
-            if (!string.IsNullOrWhiteSpace(serviceName))
-            {
-                List<int> serviceIds = Core.Context.ServiceType.Where(service => service.IsActive && service.ServiceName == serviceName).Select(service => service.Id).ToList();
-                query = query.Where(appointment => serviceIds.Contains(appointment.ServiceTypeId));
-            }
-
-            if (DateFilter.SelectedDate.HasValue)
-            {
-                DateTime selectedDate = DateFilter.SelectedDate.Value.Date;
-                DateTime nextDate = selectedDate.AddDays(1);
-                query = query.Where(appointment => appointment.AppointmentDateTime >= selectedDate && appointment.AppointmentDateTime < nextDate);
-            }
-
-            List<Appointment> appointments = query.OrderBy(appointment => appointment.AppointmentDateTime).ToList();
-            AppointmentsList.ItemsSource = appointments;
-            EmptyText.Visibility = appointments.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
-        }
-
         private void SelectAppointment_Click(object sender, RoutedEventArgs e)
         {
+            User user = Core.CurrentUser;
+            if (user == null || (user.RoleId != 1 && user.RoleId != 3))
+            {
+                MessageBox.Show("Для записи войдите как клиент или менеджер.");
+                return;
+            }
+
             Button button = sender as Button;
-            Appointment appointment = button == null ? null : button.Tag as Appointment;
+            Appointment appointment = button.DataContext as Appointment;
             if (appointment != null)
                 NavigationService.Navigate(new SelectedReservationPage(appointment));
         }

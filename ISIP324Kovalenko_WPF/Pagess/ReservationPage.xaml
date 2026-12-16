@@ -16,7 +16,7 @@
             <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                 <TextBlock Text="Выберите дату:" VerticalAlignment="Center" FontWeight="SemiBold" Margin="0,0,12,0" />
                 <DatePicker x:Name="DateFilter" SelectedDateChanged="DateFilter_SelectedDateChanged" />
-                <Button Content="Сбросить дату" Margin="12,0,0,0" Padding="12,6" Click="ResetDateButton_Click" />
+                <Button x:Name="ResetDateButton" Content="Сбросить дату" Margin="12,0,0,0" Padding="12,6" Click="ResetDateButton_Click" />
             </StackPanel>
         </Border>
         <Border Grid.Row="2" BorderThickness="1">
@@ -48,14 +48,14 @@
                                                 <Run Text="{Binding ServicePriceAtBooking, StringFormat='{}{0:N0} ₽'}" />
                                             </TextBlock>
                                         </StackPanel>
-                                        <Button Grid.Column="1" Content="Записаться" Padding="16,8" VerticalAlignment="Center" Tag="{Binding}" Click="SelectAppointment_Click" />
+                                        <Button Grid.Column="1" Content="Записаться" Padding="16,8" VerticalAlignment="Center" Click="SelectAppointment_Click" />
                                     </Grid>
                                 </Border>
                             </DataTemplate>
                         </ItemsControl.ItemTemplate>
                     </ItemsControl>
                 </ScrollViewer>
-                <TextBlock x:Name="EmptyText" Text="На выбранную дату свободных записей нет" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="16" Foreground="Gray" Visibility="Collapsed" />
+                <TextBlock x:Name="EmptyText" Text="Свободного времени нет" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="16" Foreground="Gray" Visibility="Collapsed" />
             </Grid>
         </Border>
     </Grid>

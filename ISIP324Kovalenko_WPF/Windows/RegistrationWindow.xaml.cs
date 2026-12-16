@@ -75,6 +75,12 @@ namespace ISIP324Kovalenko_WPF.Windows
                 return;
             }
 
+            if (Core.Context.User.Any(u => u.PhoneNumber == phone))
+            {
+                ShowError("Этот номер телефона уже зарегистрирован.");
+                return;
+            }
+
             Role clientRole = Core.Context.Role.FirstOrDefault(role => role.RoleName == "Клиент" || role.RoleName == "Client");
             if (clientRole == null)
             {
@@ -92,7 +98,6 @@ namespace ISIP324Kovalenko_WPF.Windows
                 Email = email,
                 Password = password,
                 IsFrozen = false,
-                CreatedAt = DateTime.Now
             };
 
             Core.Context.User.Add(user);

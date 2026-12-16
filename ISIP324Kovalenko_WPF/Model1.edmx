@@ -17,9 +17,9 @@
           <Property Name="AppointmentDateTime" Type="datetime2" Precision="7" Nullable="false" />
           <Property Name="ServicePriceAtBooking" Type="decimal" Precision="18" Scale="2" Nullable="false" />
           <Property Name="Comment" Type="nvarchar" MaxLength="500" />
-          <Property Name="IsBooked" Type="bit" Nullable="false" />
-          <Property Name="IsCompleted" Type="bit" Nullable="false" />
-          <Property Name="IsCancelled" Type="bit" Nullable="false" />
+          <Property Name="Status" Type="int" Nullable="false" />
+          
+          
         </EntityType>
         <EntityType Name="CartItem">
           <Key>
@@ -29,7 +29,7 @@
           <Property Name="UserId" Type="int" Nullable="false" />
           <Property Name="ProductId" Type="int" Nullable="false" />
           <Property Name="Quantity" Type="int" Nullable="false" />
-          <Property Name="AddedAt" Type="datetime2" Precision="7" Nullable="false" />
+          
         </EntityType>
         <EntityType Name="Manufacturer">
           <Key>
@@ -37,8 +37,8 @@
           </Key>
           <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
           <Property Name="ManufacturerName" Type="nvarchar" MaxLength="150" Nullable="false" />
-          <Property Name="Country" Type="nvarchar" MaxLength="100" />
-          <Property Name="IsActive" Type="bit" Nullable="false" />
+          
+          
         </EntityType>
         <EntityType Name="MasterService">
           <Key>
@@ -59,7 +59,7 @@
           <Property Name="PreferredPickupDate" Type="date" Nullable="false" />
           <Property Name="TotalAmount" Type="decimal" Precision="18" Scale="2" Nullable="false" />
           <Property Name="IsClosed" Type="bit" Nullable="false" />
-          <Property Name="IsCancelled" Type="bit" Nullable="false" />
+          
         </EntityType>
         <EntityType Name="OrderProduct">
           <Key>
@@ -78,7 +78,7 @@
           </Key>
           <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
           <Property Name="MethodName" Type="nvarchar" MaxLength="100" Nullable="false" />
-          <Property Name="IsActive" Type="bit" Nullable="false" />
+          
         </EntityType>
         <EntityType Name="Product">
           <Key>
@@ -89,7 +89,7 @@
           <Property Name="Description" Type="nvarchar" MaxLength="1000" />
           <Property Name="Price" Type="decimal" Precision="18" Scale="2" Nullable="false" />
           <Property Name="DiscountPercent" Type="decimal" Precision="5" Scale="2" Nullable="false" />
-          <Property Name="HasDiscount" Type="bit" Nullable="false" />
+          
           <Property Name="Rating" Type="decimal" Precision="3" Scale="2" Nullable="false" />
           <Property Name="ManufacturerId" Type="int" Nullable="false" />
           <Property Name="ProductTypeId" Type="int" Nullable="false" />
@@ -97,24 +97,14 @@
           <Property Name="IsFrozen" Type="bit" Nullable="false" />
           <Property Name="ImagePath" Type="nvarchar" MaxLength="300" />
         </EntityType>
-        <EntityType Name="ProductReview">
-          <Key>
-            <PropertyRef Name="Id" />
-          </Key>
-          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
-          <Property Name="ProductId" Type="int" Nullable="false" />
-          <Property Name="UserId" Type="int" Nullable="false" />
-          <Property Name="RatingScore" Type="int" Nullable="false" />
-          <Property Name="Comment" Type="nvarchar" MaxLength="500" />
-          <Property Name="CreatedAt" Type="datetime2" Precision="7" Nullable="false" />
-        </EntityType>
+        
         <EntityType Name="ProductType">
           <Key>
             <PropertyRef Name="Id" />
           </Key>
           <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
           <Property Name="ProductTypeName" Type="nvarchar" MaxLength="150" Nullable="false" />
-          <Property Name="IsActive" Type="bit" Nullable="false" />
+          
         </EntityType>
         <EntityType Name="Role">
           <Key>
@@ -132,7 +122,7 @@
           <Property Name="Description" Type="nvarchar" MaxLength="500" />
           <Property Name="Price" Type="decimal" Precision="18" Scale="2" Nullable="false" />
           <Property Name="DurationMinutes" Type="int" Nullable="false" />
-          <Property Name="IsActive" Type="bit" Nullable="false" />
+          
         </EntityType>
         <EntityType Name="User">
           <Key>
@@ -147,7 +137,7 @@
           <Property Name="Email" Type="nvarchar" MaxLength="150" />
           <Property Name="Password" Type="nvarchar" MaxLength="256" Nullable="false" />
           <Property Name="IsFrozen" Type="bit" Nullable="false" />
-          <Property Name="CreatedAt" Type="datetime2" Precision="7" Nullable="false" />
+          
         </EntityType>
         <Association Name="FK_Appointment_Client">
           <End Role="User" Type="Self.User" Multiplicity="0..1" />
@@ -317,30 +307,8 @@
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <Association Name="FK_ProductReview_Product">
-          <End Role="Product" Type="Self.Product" Multiplicity="1" />
-          <End Role="ProductReview" Type="Self.ProductReview" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="Product">
-              <PropertyRef Name="Id" />
-            </Principal>
-            <Dependent Role="ProductReview">
-              <PropertyRef Name="ProductId" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <Association Name="FK_ProductReview_User">
-          <End Role="User" Type="Self.User" Multiplicity="1" />
-          <End Role="ProductReview" Type="Self.ProductReview" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="User">
-              <PropertyRef Name="Id" />
-            </Principal>
-            <Dependent Role="ProductReview">
-              <PropertyRef Name="UserId" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
+        
+        
         <Association Name="FK_User_Role">
           <End Role="Role" Type="Self.Role" Multiplicity="1" />
           <End Role="User" Type="Self.User" Multiplicity="*" />
@@ -362,7 +330,7 @@
           <EntitySet Name="OrderProduct" EntityType="Self.OrderProduct" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="PaymentMethod" EntityType="Self.PaymentMethod" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="Product" EntityType="Self.Product" Schema="dbo" store:Type="Tables" />
-          <EntitySet Name="ProductReview" EntityType="Self.ProductReview" Schema="dbo" store:Type="Tables" />
+          
           <EntitySet Name="ProductType" EntityType="Self.ProductType" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="Role" EntityType="Self.Role" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="ServiceType" EntityType="Self.ServiceType" Schema="dbo" store:Type="Tables" />
@@ -423,14 +391,8 @@
             <End Role="ProductType" EntitySet="ProductType" />
             <End Role="Product" EntitySet="Product" />
           </AssociationSet>
-          <AssociationSet Name="FK_ProductReview_Product" Association="Self.FK_ProductReview_Product">
-            <End Role="Product" EntitySet="Product" />
-            <End Role="ProductReview" EntitySet="ProductReview" />
-          </AssociationSet>
-          <AssociationSet Name="FK_ProductReview_User" Association="Self.FK_ProductReview_User">
-            <End Role="User" EntitySet="User" />
-            <End Role="ProductReview" EntitySet="ProductReview" />
-          </AssociationSet>
+          
+          
           <AssociationSet Name="FK_User_Role" Association="Self.FK_User_Role">
             <End Role="Role" EntitySet="Role" />
             <End Role="User" EntitySet="User" />
@@ -453,9 +415,9 @@
           <Property Name="AppointmentDateTime" Type="DateTime" Nullable="false" Precision="7" />
           <Property Name="ServicePriceAtBooking" Type="Decimal" Precision="18" Scale="2" Nullable="false" />
           <Property Name="Comment" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
-          <Property Name="IsBooked" Type="Boolean" Nullable="false" />
-          <Property Name="IsCompleted" Type="Boolean" Nullable="false" />
-          <Property Name="IsCancelled" Type="Boolean" Nullable="false" />
+          <Property Name="Status" Type="Int32" Nullable="false" />
+          
+          
           <NavigationProperty Name="User" Relationship="Self.FK_Appointment_Client" FromRole="Appointment" ToRole="User" />
           <NavigationProperty Name="User1" Relationship="Self.FK_Appointment_Master" FromRole="Appointment" ToRole="User" />
           <NavigationProperty Name="PaymentMethod" Relationship="Self.FK_Appointment_PaymentMethod" FromRole="Appointment" ToRole="PaymentMethod" />
@@ -469,7 +431,7 @@
           <Property Name="UserId" Type="Int32" Nullable="false" />
           <Property Name="ProductId" Type="Int32" Nullable="false" />
           <Property Name="Quantity" Type="Int32" Nullable="false" />
-          <Property Name="AddedAt" Type="DateTime" Nullable="false" Precision="7" />
+          
           <NavigationProperty Name="Product" Relationship="Self.FK_CartItem_Product" FromRole="CartItem" ToRole="Product" />
           <NavigationProperty Name="User" Relationship="Self.FK_CartItem_User" FromRole="CartItem" ToRole="User" />
         </EntityType>
@@ -479,8 +441,8 @@
           </Key>
           <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
           <Property Name="ManufacturerName" Type="String" MaxLength="150" FixedLength="false" Unicode="true" Nullable="false" />
-          <Property Name="Country" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
-          <Property Name="IsActive" Type="Boolean" Nullable="false" />
+          
+          
           <NavigationProperty Name="Product" Relationship="Self.FK_Product_Manufacturer" FromRole="Manufacturer" ToRole="Product" />
         </EntityType>
         <EntityType Name="MasterService">
@@ -504,7 +466,7 @@
           <Property Name="PreferredPickupDate" Type="DateTime" Nullable="false" Precision="0" />
           <Property Name="TotalAmount" Type="Decimal" Precision="18" Scale="2" Nullable="false" />
           <Property Name="IsClosed" Type="Boolean" Nullable="false" />
-          <Property Name="IsCancelled" Type="Boolean" Nullable="false" />
+          
           <NavigationProperty Name="PaymentMethod" Relationship="Self.FK_Order_PaymentMethod" FromRole="Order" ToRole="PaymentMethod" />
           <NavigationProperty Name="User" Relationship="Self.FK_Order_User" FromRole="Order" ToRole="User" />
           <NavigationProperty Name="OrderProduct" Relationship="Self.FK_OrderProduct_Order" FromRole="Order" ToRole="OrderProduct" />
@@ -528,7 +490,7 @@
           </Key>
           <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
           <Property Name="MethodName" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
-          <Property Name="IsActive" Type="Boolean" Nullable="false" />
+          
           <NavigationProperty Name="Appointment" Relationship="Self.FK_Appointment_PaymentMethod" FromRole="PaymentMethod" ToRole="Appointment" />
           <NavigationProperty Name="Order" Relationship="Self.FK_Order_PaymentMethod" FromRole="PaymentMethod" ToRole="Order" />
         </EntityType>
@@ -541,7 +503,7 @@
           <Property Name="Description" Type="String" MaxLength="1000" FixedLength="false" Unicode="true" />
           <Property Name="Price" Type="Decimal" Precision="18" Scale="2" Nullable="false" />
           <Property Name="DiscountPercent" Type="Decimal" Precision="5" Scale="2" Nullable="false" />
-          <Property Name="HasDiscount" Type="Boolean" Nullable="false" />
+          
           <Property Name="Rating" Type="Decimal" Precision="3" Scale="2" Nullable="false" />
           <Property Name="ManufacturerId" Type="Int32" Nullable="false" />
           <Property Name="ProductTypeId" Type="Int32" Nullable="false" />
@@ -552,28 +514,16 @@
           <NavigationProperty Name="Manufacturer" Relationship="Self.FK_Product_Manufacturer" FromRole="Product" ToRole="Manufacturer" />
           <NavigationProperty Name="OrderProduct" Relationship="Self.FK_OrderProduct_Product" FromRole="Product" ToRole="OrderProduct" />
           <NavigationProperty Name="ProductType" Relationship="Self.FK_Product_ProductType" FromRole="Product" ToRole="ProductType" />
-          <NavigationProperty Name="ProductReview" Relationship="Self.FK_ProductReview_Product" FromRole="Product" ToRole="ProductReview" />
+          
         </EntityType>
-        <EntityType Name="ProductReview">
-          <Key>
-            <PropertyRef Name="Id" />
-          </Key>
-          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
-          <Property Name="ProductId" Type="Int32" Nullable="false" />
-          <Property Name="UserId" Type="Int32" Nullable="false" />
-          <Property Name="RatingScore" Type="Int32" Nullable="false" />
-          <Property Name="Comment" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
-          <Property Name="CreatedAt" Type="DateTime" Nullable="false" Precision="7" />
-          <NavigationProperty Name="Product" Relationship="Self.FK_ProductReview_Product" FromRole="ProductReview" ToRole="Product" />
-          <NavigationProperty Name="User" Relationship="Self.FK_ProductReview_User" FromRole="ProductReview" ToRole="User" />
-        </EntityType>
+        
         <EntityType Name="ProductType">
           <Key>
             <PropertyRef Name="Id" />
           </Key>
           <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
           <Property Name="ProductTypeName" Type="String" MaxLength="150" FixedLength="false" Unicode="true" Nullable="false" />
-          <Property Name="IsActive" Type="Boolean" Nullable="false" />
+          
           <NavigationProperty Name="Product" Relationship="Self.FK_Product_ProductType" FromRole="ProductType" ToRole="Product" />
         </EntityType>
         <EntityType Name="Role">
@@ -593,7 +543,7 @@
           <Property Name="Description" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
           <Property Name="Price" Type="Decimal" Precision="18" Scale="2" Nullable="false" />
           <Property Name="DurationMinutes" Type="Int32" Nullable="false" />
-          <Property Name="IsActive" Type="Boolean" Nullable="false" />
+          
           <NavigationProperty Name="Appointment" Relationship="Self.FK_Appointment_ServiceType" FromRole="ServiceType" ToRole="Appointment" />
           <NavigationProperty Name="MasterService" Relationship="Self.FK_MasterService_ServiceType" FromRole="ServiceType" ToRole="MasterService" />
         </EntityType>
@@ -610,13 +560,13 @@
           <Property Name="Email" Type="String" MaxLength="150" FixedLength="false" Unicode="true" />
           <Property Name="Password" Type="String" MaxLength="256" FixedLength="false" Unicode="true" Nullable="false" />
           <Property Name="IsFrozen" Type="Boolean" Nullable="false" />
-          <Property Name="CreatedAt" Type="DateTime" Nullable="false" Precision="7" />
+          
           <NavigationProperty Name="Appointment" Relationship="Self.FK_Appointment_Client" FromRole="User" ToRole="Appointment" />
           <NavigationProperty Name="Appointment1" Relationship="Self.FK_Appointment_Master" FromRole="User" ToRole="Appointment" />
           <NavigationProperty Name="CartItem" Relationship="Self.FK_CartItem_User" FromRole="User" ToRole="CartItem" />
           <NavigationProperty Name="MasterService" Relationship="Self.FK_MasterService_Master" FromRole="User" ToRole="MasterService" />
           <NavigationProperty Name="Order" Relationship="Self.FK_Order_User" FromRole="User" ToRole="Order" />
-          <NavigationProperty Name="ProductReview" Relationship="Self.FK_ProductReview_User" FromRole="User" ToRole="ProductReview" />
+          
           <NavigationProperty Name="Role" Relationship="Self.FK_User_Role" FromRole="User" ToRole="Role" />
         </EntityType>
         <Association Name="FK_Appointment_Client">
@@ -787,30 +737,8 @@
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <Association Name="FK_ProductReview_Product">
-          <End Role="Product" Type="Self.Product" Multiplicity="1" />
-          <End Role="ProductReview" Type="Self.ProductReview" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="Product">
-              <PropertyRef Name="Id" />
-            </Principal>
-            <Dependent Role="ProductReview">
-              <PropertyRef Name="ProductId" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <Association Name="FK_ProductReview_User">
-          <End Role="User" Type="Self.User" Multiplicity="1" />
-          <End Role="ProductReview" Type="Self.ProductReview" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="User">
-              <PropertyRef Name="Id" />
-            </Principal>
-            <Dependent Role="ProductReview">
-              <PropertyRef Name="UserId" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
+        
+        
         <Association Name="FK_User_Role">
           <End Role="Role" Type="Self.Role" Multiplicity="1" />
           <End Role="User" Type="Self.User" Multiplicity="*" />
@@ -832,7 +760,7 @@
           <EntitySet Name="OrderProduct" EntityType="Self.OrderProduct" />
           <EntitySet Name="PaymentMethod" EntityType="Self.PaymentMethod" />
           <EntitySet Name="Product" EntityType="Self.Product" />
-          <EntitySet Name="ProductReview" EntityType="Self.ProductReview" />
+          
           <EntitySet Name="ProductType" EntityType="Self.ProductType" />
           <EntitySet Name="Role" EntityType="Self.Role" />
           <EntitySet Name="ServiceType" EntityType="Self.ServiceType" />
@@ -893,14 +821,8 @@
             <End Role="ProductType" EntitySet="ProductType" />
             <End Role="Product" EntitySet="Product" />
           </AssociationSet>
-          <AssociationSet Name="FK_ProductReview_Product" Association="Self.FK_ProductReview_Product">
-            <End Role="Product" EntitySet="Product" />
-            <End Role="ProductReview" EntitySet="ProductReview" />
-          </AssociationSet>
-          <AssociationSet Name="FK_ProductReview_User" Association="Self.FK_ProductReview_User">
-            <End Role="User" EntitySet="User" />
-            <End Role="ProductReview" EntitySet="ProductReview" />
-          </AssociationSet>
+          
+          
           <AssociationSet Name="FK_User_Role" Association="Self.FK_User_Role">
             <End Role="Role" EntitySet="Role" />
             <End Role="User" EntitySet="User" />
@@ -923,9 +845,9 @@
                 <ScalarProperty Name="AppointmentDateTime" ColumnName="AppointmentDateTime" />
                 <ScalarProperty Name="ServicePriceAtBooking" ColumnName="ServicePriceAtBooking" />
                 <ScalarProperty Name="Comment" ColumnName="Comment" />
-                <ScalarProperty Name="IsBooked" ColumnName="IsBooked" />
-                <ScalarProperty Name="IsCompleted" ColumnName="IsCompleted" />
-                <ScalarProperty Name="IsCancelled" ColumnName="IsCancelled" />
+                <ScalarProperty Name="Status" ColumnName="Status" />
+                
+                
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
@@ -936,7 +858,7 @@
                 <ScalarProperty Name="UserId" ColumnName="UserId" />
                 <ScalarProperty Name="ProductId" ColumnName="ProductId" />
                 <ScalarProperty Name="Quantity" ColumnName="Quantity" />
-                <ScalarProperty Name="AddedAt" ColumnName="AddedAt" />
+                
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
@@ -945,8 +867,8 @@
               <MappingFragment StoreEntitySet="Manufacturer">
                 <ScalarProperty Name="Id" ColumnName="Id" />
                 <ScalarProperty Name="ManufacturerName" ColumnName="ManufacturerName" />
-                <ScalarProperty Name="Country" ColumnName="Country" />
-                <ScalarProperty Name="IsActive" ColumnName="IsActive" />
+                
+                
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
@@ -969,7 +891,7 @@
                 <ScalarProperty Name="PreferredPickupDate" ColumnName="PreferredPickupDate" />
                 <ScalarProperty Name="TotalAmount" ColumnName="TotalAmount" />
                 <ScalarProperty Name="IsClosed" ColumnName="IsClosed" />
-                <ScalarProperty Name="IsCancelled" ColumnName="IsCancelled" />
+                
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
@@ -990,7 +912,7 @@
               <MappingFragment StoreEntitySet="PaymentMethod">
                 <ScalarProperty Name="Id" ColumnName="Id" />
                 <ScalarProperty Name="MethodName" ColumnName="MethodName" />
-                <ScalarProperty Name="IsActive" ColumnName="IsActive" />
+                
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
@@ -1002,7 +924,7 @@
                 <ScalarProperty Name="Description" ColumnName="Description" />
                 <ScalarProperty Name="Price" ColumnName="Price" />
                 <ScalarProperty Name="DiscountPercent" ColumnName="DiscountPercent" />
-                <ScalarProperty Name="HasDiscount" ColumnName="HasDiscount" />
+                
                 <ScalarProperty Name="Rating" ColumnName="Rating" />
                 <ScalarProperty Name="ManufacturerId" ColumnName="ManufacturerId" />
                 <ScalarProperty Name="ProductTypeId" ColumnName="ProductTypeId" />
@@ -1012,24 +934,13 @@
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
-          <EntitySetMapping Name="ProductReview">
-            <EntityTypeMapping TypeName="pr13Model.ProductReview">
-              <MappingFragment StoreEntitySet="ProductReview">
-                <ScalarProperty Name="Id" ColumnName="Id" />
-                <ScalarProperty Name="ProductId" ColumnName="ProductId" />
-                <ScalarProperty Name="UserId" ColumnName="UserId" />
-                <ScalarProperty Name="RatingScore" ColumnName="RatingScore" />
-                <ScalarProperty Name="Comment" ColumnName="Comment" />
-                <ScalarProperty Name="CreatedAt" ColumnName="CreatedAt" />
-              </MappingFragment>
-            </EntityTypeMapping>
-          </EntitySetMapping>
+          
           <EntitySetMapping Name="ProductType">
             <EntityTypeMapping TypeName="pr13Model.ProductType">
               <MappingFragment StoreEntitySet="ProductType">
                 <ScalarProperty Name="Id" ColumnName="Id" />
                 <ScalarProperty Name="ProductTypeName" ColumnName="ProductTypeName" />
-                <ScalarProperty Name="IsActive" ColumnName="IsActive" />
+                
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
@@ -1049,7 +960,7 @@
                 <ScalarProperty Name="Description" ColumnName="Description" />
                 <ScalarProperty Name="Price" ColumnName="Price" />
                 <ScalarProperty Name="DurationMinutes" ColumnName="DurationMinutes" />
-                <ScalarProperty Name="IsActive" ColumnName="IsActive" />
+                
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
@@ -1065,7 +976,7 @@
                 <ScalarProperty Name="Email" ColumnName="Email" />
                 <ScalarProperty Name="Password" ColumnName="Password" />
                 <ScalarProperty Name="IsFrozen" ColumnName="IsFrozen" />
-                <ScalarProperty Name="CreatedAt" ColumnName="CreatedAt" />
+                
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>

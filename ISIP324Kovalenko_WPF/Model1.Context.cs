@@ -33,7 +33,6 @@ namespace ISIP324Kovalenko_WPF
         public virtual DbSet<OrderProduct> OrderProduct { get; set; }
         public virtual DbSet<PaymentMethod> PaymentMethod { get; set; }
         public virtual DbSet<Product> Product { get; set; }
-        public virtual DbSet<ProductReview> ProductReview { get; set; }
         public virtual DbSet<ProductType> ProductType { get; set; }
         public virtual DbSet<Role> Role { get; set; }
         public virtual DbSet<ServiceType> ServiceType { get; set; }

@@ -16,7 +16,7 @@ namespace ISIP324Kovalenko_WPF.Pagess
         private void AccountPage_Loaded(object sender, RoutedEventArgs e)
         {
             User user = Core.CurrentUser;
-            if (user == null || !IsClient(user))
+            if (user == null || user.RoleId != 1)
             {
                 MessageBox.Show("Личный кабинет доступен только авторизованным клиентам.", "Доступ запрещён", MessageBoxButton.OK, MessageBoxImage.Information);
                 NavigationService.Navigate(new StartPage());
@@ -32,12 +32,6 @@ namespace ISIP324Kovalenko_WPF.Pagess
             var orders = Core.Context.Order.Include("PaymentMethod").Include("OrderProduct.Product").Where(order => order.UserId == user.Id).OrderByDescending(order => order.CreatedAt).ToList();
             OrdersList.ItemsSource = orders;
             NoOrdersText.Visibility = orders.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
-        }
-
-        private bool IsClient(User user)
-        {
-            string roleName = user.Role == null ? string.Empty : user.Role.RoleName;
-            return user.RoleId == 1 || string.Equals(roleName, "Клиент", System.StringComparison.CurrentCultureIgnoreCase) || string.Equals(roleName, "Client", System.StringComparison.OrdinalIgnoreCase);
         }
     }
 }

@@ -21,11 +21,11 @@
                 </Grid.ColumnDefinitions>
                 <StackPanel Grid.Column="0" Margin="0,0,12,18">
                     <TextBlock Text="Тип услуги" Margin="0,0,0,6" FontWeight="SemiBold" />
-                    <ComboBox x:Name="ServiceFilter" SelectionChanged="ServiceFilter_SelectionChanged" />
+                    <ComboBox x:Name="ServiceFilter" DisplayMemberPath="ServiceName" SelectionChanged="ServiceFilter_SelectionChanged" />
                 </StackPanel>
                 <StackPanel Grid.Column="1" Margin="12,0,0,18">
                     <TextBlock Text="Мастер" Margin="0,0,0,6" FontWeight="SemiBold" />
-                    <ComboBox x:Name="MasterFilter" SelectionChanged="MasterFilter_SelectionChanged">
+                    <ComboBox x:Name="MasterFilter" IsEnabled="False" SelectionChanged="MasterFilter_SelectionChanged">
                         <ComboBox.ItemTemplate>
                             <DataTemplate>
                                 <TextBlock>
