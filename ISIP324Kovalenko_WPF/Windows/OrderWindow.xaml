@@ -1,0 +1,20 @@
+<Window x:Class="ISIP324Kovalenko_WPF.Windows.OrderWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Оформление заказа" Width="420" SizeToContent="Height"
+        ResizeMode="NoResize" WindowStartupLocation="CenterOwner">
+    <StackPanel Margin="20">
+        <TextBlock Text="Оформление заказа" FontSize="20" FontWeight="Bold" Margin="5"/>
+        <TextBlock x:Name="TotalText" FontSize="16" Margin="5"/>
+        <TextBlock Text="Дата получения" Margin="5,15,5,0"/>
+        <DatePicker x:Name="PickupDate" Margin="5"/>
+        <TextBlock x:Name="DateHint" Margin="5,0,5,5"/>
+        <TextBlock Text="Способ оплаты" Margin="5,10,5,0"/>
+        <ComboBox x:Name="cmbPayment" DisplayMemberPath="MethodName" Height="26" Margin="5"/>
+        <TextBlock x:Name="ErrorText" TextWrapping="Wrap" Foreground="Firebrick" Visibility="Collapsed" Margin="5"/>
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,10,0,0">
+            <Button Content="Назад" IsCancel="True" Width="100" Height="30" Margin="5"/>
+            <Button Content="Заказать" Width="140" Height="30" Margin="5" Click="Order_Click"/>
+        </StackPanel>
+    </StackPanel>
+</Window>
