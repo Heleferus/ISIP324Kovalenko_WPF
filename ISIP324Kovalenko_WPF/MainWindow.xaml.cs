@@ -16,7 +16,7 @@ namespace ISIP324Kovalenko_WPF
             UpdateMenu();
         }
 
-        private void UpdateMenu()
+        internal void UpdateMenu()
         {
             clearHistory = true;
 
