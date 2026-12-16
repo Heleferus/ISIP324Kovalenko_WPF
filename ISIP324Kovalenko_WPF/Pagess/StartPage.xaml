@@ -1,47 +1,27 @@
 ﻿<Page x:Class="ISIP324Kovalenko_WPF.Pagess.StartPage"
-      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
-
-    <Grid Margin="32">
-        <Grid.RowDefinitions>
-            <RowDefinition Height="Auto" />
-            <RowDefinition Height="Auto" />
-        </Grid.RowDefinitions>
-        <TextBlock Grid.Row="0" Text="Запись на услуги" FontSize="28" FontWeight="Bold" Foreground="Black" />
-        <Border Grid.Row="1" Margin="0,24,0,16" Padding="22" BorderThickness="1">
-            <Grid>
-                <Grid.RowDefinitions>
-                    <RowDefinition Height="Auto" />
-                    <RowDefinition Height="Auto" />
-                    <RowDefinition Height="Auto" />
-                </Grid.RowDefinitions>
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="*" />
-                    <ColumnDefinition Width="*" />
-                </Grid.ColumnDefinitions>
-                <StackPanel Grid.Column="0" Margin="0,0,12,18">
-                    <TextBlock Text="Тип услуги" Margin="0,0,0,6" FontWeight="SemiBold" />
-                    <ComboBox x:Name="ServiceFilter" DisplayMemberPath="ServiceName" SelectionChanged="ServiceFilter_SelectionChanged" />
-                </StackPanel>
-                <StackPanel Grid.Column="1" Margin="12,0,0,18">
-                    <TextBlock Text="Мастер" Margin="0,0,0,6" FontWeight="SemiBold" />
-                    <ComboBox x:Name="MasterFilter" IsEnabled="False" SelectionChanged="MasterFilter_SelectionChanged">
-                        <ComboBox.ItemTemplate>
-                            <DataTemplate>
-                                <TextBlock>
-                                    <Run Text="{Binding LastName}" />
-                                    <Run Text=" " />
-                                    <Run Text="{Binding FirstName}" />
-                                    <Run Text=" " />
-                                    <Run Text="{Binding MiddleName}" />
-                                </TextBlock>
-                            </DataTemplate>
-                        </ComboBox.ItemTemplate>
-                    </ComboBox>
-                </StackPanel>
-                <TextBlock x:Name="SelectionHint" Grid.Row="1" Grid.ColumnSpan="2" Text="Сначала выберите тип услуги, затем мастера." Foreground="Black" Margin="0,0,0,16" />
-                <Button x:Name="ShowSlotsButton" Grid.Row="2" Grid.ColumnSpan="2" Content="Показать свободное время" HorizontalAlignment="Right" Padding="18,9" IsEnabled="False" Click="ShowSlotsButton_Click" />
-            </Grid>
-        </Border>
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Главная">
+    <Grid>
+        <StackPanel Width="370" HorizontalAlignment="Center" VerticalAlignment="Center">
+            <TextBlock Text="Запись на услугу" FontSize="20" FontWeight="Bold" Margin="5,5,5,15"/>
+            <TextBlock Text="Услуга" Margin="5"/>
+            <ComboBox x:Name="ServiceFilter" DisplayMemberPath="ServiceName" Height="26" Margin="5"
+                      SelectionChanged="ServiceFilter_SelectionChanged"/>
+            <TextBlock Text="Мастер" Margin="5"/>
+            <ComboBox x:Name="MasterFilter" Height="26" Margin="5" IsEnabled="False"
+                      SelectionChanged="MasterFilter_SelectionChanged">
+                <ComboBox.ItemTemplate>
+                    <DataTemplate>
+                        <TextBlock>
+                            <Run Text="{Binding LastName}"/> <Run Text="{Binding FirstName}"/> <Run Text="{Binding MiddleName}"/>
+                        </TextBlock>
+                    </DataTemplate>
+                </ComboBox.ItemTemplate>
+            </ComboBox>
+            <TextBlock x:Name="SelectionHint" Text="Сначала выберите услугу, затем мастера." Margin="5"/>
+            <Button x:Name="ShowSlotsButton" Content="Показать свободное время" Width="190" Height="30"
+                    Margin="5,15,5,5" IsEnabled="False" Click="ShowSlotsButton_Click"/>
+        </StackPanel>
     </Grid>
 </Page>

@@ -409,13 +409,13 @@
           </Key>
           <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
           <Property Name="ClientId" Type="Int32" />
-          <Property Name="MasterId" Type="Int32" Nullable="false" />
-          <Property Name="ServiceTypeId" Type="Int32" Nullable="false" />
+          <Property Name="MasterId" Type="Int32" Nullable="false" ConcurrencyMode="Fixed" />
+          <Property Name="ServiceTypeId" Type="Int32" Nullable="false" ConcurrencyMode="Fixed" />
           <Property Name="PaymentMethodId" Type="Int32" />
-          <Property Name="AppointmentDateTime" Type="DateTime" Nullable="false" Precision="7" />
-          <Property Name="ServicePriceAtBooking" Type="Decimal" Precision="18" Scale="2" Nullable="false" />
+          <Property Name="AppointmentDateTime" Type="DateTime" Nullable="false" Precision="7" ConcurrencyMode="Fixed" />
+          <Property Name="ServicePriceAtBooking" Type="Decimal" Precision="18" Scale="2" Nullable="false" ConcurrencyMode="Fixed" />
           <Property Name="Comment" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
-          <Property Name="Status" Type="Int32" Nullable="false" />
+          <Property Name="Status" Type="Int32" Nullable="false" ConcurrencyMode="Fixed" />
           
           
           <NavigationProperty Name="User" Relationship="Self.FK_Appointment_Client" FromRole="Appointment" ToRole="User" />

@@ -1,7 +1,6 @@
 ﻿using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
-using System.Data.Entity;
 
 namespace ISIP324Kovalenko_WPF.Pagess
 {
@@ -10,7 +9,6 @@ namespace ISIP324Kovalenko_WPF.Pagess
         public AccountPage()
         {
             InitializeComponent();
-            Loaded += AccountPage_Loaded;
         }
 
         private void AccountPage_Loaded(object sender, RoutedEventArgs e)
@@ -18,20 +16,29 @@ namespace ISIP324Kovalenko_WPF.Pagess
             User user = Core.CurrentUser;
             if (user == null || user.RoleId != 1)
             {
-                MessageBox.Show("Личный кабинет доступен только авторизованным клиентам.", "Доступ запрещён", MessageBoxButton.OK, MessageBoxImage.Information);
+                MessageBox.Show("Личный кабинет доступен только клиентам.");
                 NavigationService.Navigate(new StartPage());
                 return;
             }
 
-            UserDetailsText.Text = string.Join(" ", new[] { user.LastName, user.FirstName, user.MiddleName }.Where(value => !string.IsNullOrWhiteSpace(value))) + "  •  " + user.Email + "  •  " + user.PhoneNumber;
+            DataContext = user;
 
-            var appointments = Core.Context.Appointment.Include("ServiceType").Include("User1").Include("PaymentMethod") .Where(appointment => appointment.ClientId == user.Id) .OrderByDescending(appointment => appointment.AppointmentDateTime) .ToList();
-            AppointmentsList.ItemsSource = appointments;
-            NoAppointmentsText.Visibility = appointments.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
+            lstAppointments.ItemsSource = Core.Context.Appointment
+                .Where(a => a.ClientId == user.Id && a.Status != 0)
+                .OrderByDescending(a => a.AppointmentDateTime).ToList();
 
-            var orders = Core.Context.Order.Include("PaymentMethod").Include("OrderProduct.Product").Where(order => order.UserId == user.Id).OrderByDescending(order => order.CreatedAt).ToList();
-            OrdersList.ItemsSource = orders;
-            NoOrdersText.Visibility = orders.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
+            lstOrders.ItemsSource = Core.Context.Order
+                .Where(o => o.UserId == user.Id)
+                .OrderByDescending(o => o.CreatedAt).ToList();
+
+            NoAppointmentsText.Visibility = Visibility.Collapsed;
+            NoOrdersText.Visibility = Visibility.Collapsed;
+
+            if (lstAppointments.Items.Count == 0)
+                NoAppointmentsText.Visibility = Visibility.Visible;
+
+            if (lstOrders.Items.Count == 0)
+                NoOrdersText.Visibility = Visibility.Visible;
         }
     }
 }

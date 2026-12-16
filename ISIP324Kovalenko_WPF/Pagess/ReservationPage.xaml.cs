@@ -21,6 +21,11 @@ namespace ISIP324Kovalenko_WPF.Pagess
             else
                 SelectionText.Text = "Все услуги и мастера";
 
+            Loaded += ReservationPage_Loaded;
+        }
+
+        private void ReservationPage_Loaded(object sender, RoutedEventArgs e)
+        {
             LoadAppointments();
         }
 

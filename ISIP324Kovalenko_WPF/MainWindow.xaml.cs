@@ -44,7 +44,6 @@ namespace ISIP324Kovalenko_WPF
             LoginButton.Visibility = Visibility.Collapsed;
             LogoutButton.Visibility = Visibility.Visible;
 
-            // Номера ролей из таблицы Role.
             if (user.RoleId == 1)
             {
                 ReservationMenu.Visibility = Visibility.Visible;
@@ -74,7 +73,7 @@ namespace ISIP324Kovalenko_WPF
 
         private void MainFrame_Navigated(object sender, NavigationEventArgs e)
         {
-            // После входа или выхода убираем страницы предыдущего пользователя.
+
             if (clearHistory)
             {
                 while (MainFrame.CanGoBack)

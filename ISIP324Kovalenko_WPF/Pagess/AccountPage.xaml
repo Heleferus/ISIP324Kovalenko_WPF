@@ -1,110 +1,86 @@
 ﻿<Page x:Class="ISIP324Kovalenko_WPF.Pagess.AccountPage"
       xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
-    <Grid Margin="32">
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Title="Личный кабинет" Loaded="AccountPage_Loaded">
+
+    <Grid Margin="15">
         <Grid.RowDefinitions>
-            <RowDefinition Height="Auto" />
-            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
-        <StackPanel Grid.Row="0" Margin="0,0,0,20">
-            <TextBlock Text="Личный кабинет" FontSize="28" FontWeight="Bold" Foreground="Black" />
-            <TextBlock x:Name="UserDetailsText" Margin="0,8,0,0" Foreground="Gray" />
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <StackPanel Grid.ColumnSpan="2" HorizontalAlignment="Center" Margin="5,5,5,15">
+            <TextBlock FontSize="20" FontWeight="Bold" Margin="0,0,0,5" TextWrapping="Wrap">
+                <Run Text="{Binding LastName}"/> <Run Text="{Binding FirstName}"/> <Run Text="{Binding MiddleName}"/>
+            </TextBlock>
+            <TextBlock Text="{Binding PhoneNumber, StringFormat='Телефон: {0}'}"/>
+            <TextBlock Text="{Binding Email, StringFormat='Email: {0}'}"/>
         </StackPanel>
-        <Grid Grid.Row="1">
-            <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="*" />
-                <ColumnDefinition Width="*" />
-            </Grid.ColumnDefinitions>
-            <Border Grid.Column="0" Margin="0,0,8,0"  BorderThickness="1">
-                <Grid Margin="12">
-                    <ScrollViewer VerticalScrollBarVisibility="Auto">
-                        <ItemsControl x:Name="AppointmentsList">
-                            <ItemsControl.ItemTemplate>
-                                <DataTemplate>
-                                    <Border Margin="0,0,0,10" Padding="16"  BorderThickness="1">
-                                        <StackPanel>
-                                            <TextBlock Text="{Binding ServiceType.ServiceName}" FontSize="17" FontWeight="SemiBold" />
-                                            <TextBlock Margin="0,6,0,0">
-                                                <Run Text="Мастер: " />
-                                                <Run Text="{Binding User1.LastName}" />
-                                                <Run Text=" " />
-                                                <Run Text="{Binding User1.FirstName}" /></TextBlock>
-                                            <TextBlock Margin="0,4,0,0">
-                                                <Run Text="Дата и время: " /><Run Text="{Binding AppointmentDateTime, StringFormat='{}{0:dd.MM.yyyy HH:mm}'}" /></TextBlock>
-                                            <TextBlock Margin="0,4,0,0">
-                                                <Run Text="Стоимость: " />
-                                                <Run Text="{Binding ServicePriceAtBooking, StringFormat='{}{0:N0} ₽'}" />
-                                            </TextBlock>
-                                            <TextBlock Margin="0,4,0,0">
-                                                <Run Text="Оплата: " />
-                                                <Run Text="{Binding PaymentMethod.MethodName, TargetNullValue='не указана'}" />
-                                            </TextBlock>
-                                            <TextBlock x:Name="AppointmentStatusText" Margin="0,6,0,0" FontWeight="SemiBold" Text="Запланирована" />
-                                        </StackPanel>
-                                    </Border>
-                                    <DataTemplate.Triggers>
-                                        <DataTrigger Binding="{Binding Status}" Value="3"><Setter TargetName="AppointmentStatusText" Property="TextBlock.Text" Value="Отменена" /><Setter TargetName="AppointmentStatusText" Property="TextBlock.Foreground" Value="Firebrick" /></DataTrigger>
-                                        <DataTrigger Binding="{Binding Status}" Value="2"><Setter TargetName="AppointmentStatusText" Property="TextBlock.Text" Value="Выполнена" /><Setter TargetName="AppointmentStatusText" Property="TextBlock.Foreground" Value="Green" /></DataTrigger>
-                                    </DataTemplate.Triggers>
-                                </DataTemplate>
-                            </ItemsControl.ItemTemplate>
-                        </ItemsControl>
-                    </ScrollViewer>
-                    <TextBlock x:Name="NoAppointmentsText" Text="У вас пока нет записей." HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="Gray" IsHitTestVisible="False" />
-                </Grid>
-            </Border>
-            <Border Grid.Column="1" Margin="8,0,0,0"  BorderThickness="1">
-                <Grid Margin="12">
-                    <ScrollViewer VerticalScrollBarVisibility="Auto">
-                        <ItemsControl x:Name="OrdersList">
-                            <ItemsControl.ItemTemplate>
-                                <DataTemplate>
-                                    <Border Margin="0,0,0,10" Padding="16"  BorderThickness="1">
-                                        <StackPanel>
-                                            <TextBlock FontSize="17" FontWeight="SemiBold"><Run Text="Заказ №" /><Run Text="{Binding Id}" /></TextBlock>
-                                            <TextBlock Margin="0,6,0,0">
-                                                <Run Text="Создан: " />
-                                                <Run Text="{Binding CreatedAt, StringFormat='{}{0:dd.MM.yyyy HH:mm}'}" />
-                                            </TextBlock>
-                                            <TextBlock Margin="0,4,0,0">
-                                                <Run Text="Получение: " />
-                                                <Run Text="{Binding PreferredPickupDate, StringFormat='{}{0:dd.MM.yyyy}'}" />
-                                            </TextBlock>
-                                            <TextBlock Margin="0,4,0,0">
-                                                <Run Text="Оплата: " />
-                                                <Run Text="{Binding PaymentMethod.MethodName}" />
-                                            </TextBlock>
-                                            <TextBlock Margin="0,4,0,0">
-                                                <Run Text="Сумма: " />
-                                                <Run Text="{Binding TotalAmount, StringFormat='{}{0:N0} ₽'}" />
-                                            </TextBlock>
-                                            <TextBlock x:Name="OrderStatusText" Margin="0,4,0,8" Text="Ожидает выдачи" />
-                                            <ItemsControl ItemsSource="{Binding OrderProduct}">
-                                                <ItemsControl.ItemTemplate>
-                                                    <DataTemplate>
-                                                        <TextBlock Margin="0,2,0,0">
-                                                            <Run Text="• " />
-                                                            <Run Text="{Binding Product.ProductName}" />
-                                                            <Run Text=" — " /><Run Text="{Binding Quantity}" />
-                                                            <Run Text=" шт." />
-                                                        </TextBlock>
-                                                    </DataTemplate>
-                                                </ItemsControl.ItemTemplate>
-                                            </ItemsControl>
-                                        </StackPanel>
-                                    </Border>
-                                    <DataTemplate.Triggers>
-                                        
-                                        <DataTrigger Binding="{Binding IsClosed}" Value="True">
-                                            <Setter TargetName="OrderStatusText" Property="TextBlock.Text" Value="Выдан" /><Setter TargetName="OrderStatusText" Property="TextBlock.Foreground" Value="Green" /></DataTrigger>
-                                    </DataTemplate.Triggers>
-                                </DataTemplate>
-                            </ItemsControl.ItemTemplate>
-                        </ItemsControl>
-                    </ScrollViewer>
-                    <TextBlock x:Name="NoOrdersText" Text="У вас пока нет заказов." HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="Gray" IsHitTestVisible="False" />
-                </Grid>
-            </Border>
-        </Grid>
+
+        <DockPanel Grid.Row="1" Margin="5">
+            <TextBlock DockPanel.Dock="Top" Text="Мои записи" FontSize="16" FontWeight="Bold" Margin="0,0,0,10"/>
+            <TextBlock DockPanel.Dock="Top" x:Name="NoAppointmentsText" Text="У вас пока нет записей." Visibility="Collapsed"/>
+            <ListBox x:Name="lstAppointments" ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+                <ListBox.ItemTemplate>
+                    <DataTemplate>
+                        <StackPanel Margin="5">
+                            <TextBlock Text="{Binding ServiceType.ServiceName}" FontWeight="Bold" TextWrapping="Wrap"/>
+                            <TextBlock Text="{Binding AppointmentDateTime, StringFormat='Дата и время: {0:dd.MM.yyyy HH:mm}'}"/>
+                            <TextBlock TextWrapping="Wrap">
+                                Мастер: <Run Text="{Binding User1.LastName}"/> <Run Text="{Binding User1.FirstName}"/>
+                            </TextBlock>
+                            <TextBlock Text="{Binding ServicePriceAtBooking, StringFormat='Стоимость: {0:N2} ₽'}"/>
+                            <TextBlock Text="{Binding PaymentMethod.MethodName, StringFormat='Оплата: {0}', TargetNullValue='Оплата не указана'}"/>
+                            <TextBlock x:Name="status" Text="Запланирована" FontWeight="SemiBold"/>
+                        </StackPanel>
+                        <DataTemplate.Triggers>
+                            <DataTrigger Binding="{Binding Status}" Value="2">
+                                <Setter TargetName="status" Property="TextBlock.Text" Value="Выполнена"/>
+                            </DataTrigger>
+                            <DataTrigger Binding="{Binding Status}" Value="3">
+                                <Setter TargetName="status" Property="TextBlock.Text" Value="Отменена"/>
+                            </DataTrigger>
+                        </DataTemplate.Triggers>
+                    </DataTemplate>
+                </ListBox.ItemTemplate>
+            </ListBox>
+        </DockPanel>
+
+        <DockPanel Grid.Row="1" Grid.Column="1" Margin="5">
+            <TextBlock DockPanel.Dock="Top" Text="Мои заказы" FontSize="16" FontWeight="Bold" Margin="0,0,0,10"/>
+            <TextBlock DockPanel.Dock="Top" x:Name="NoOrdersText" Text="У вас пока нет заказов." Visibility="Collapsed"/>
+            <ListBox x:Name="lstOrders" ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+                <ListBox.ItemTemplate>
+                    <DataTemplate>
+                        <StackPanel Margin="5">
+                            <TextBlock Text="{Binding Id, StringFormat='Заказ №{0}'}" FontWeight="Bold"/>
+                            <TextBlock Text="{Binding CreatedAt, StringFormat='Оформлен: {0:dd.MM.yyyy HH:mm}'}"/>
+                            <TextBlock Text="{Binding PreferredPickupDate, StringFormat='Получение: {0:dd.MM.yyyy}'}"/>
+                            <ItemsControl ItemsSource="{Binding OrderProduct}" Margin="0,4">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <TextBlock TextWrapping="Wrap">
+                                            <Run Text="{Binding Product.ProductName}"/> — <Run Text="{Binding Quantity}"/> шт.
+                                        </TextBlock>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                            <TextBlock Text="{Binding PaymentMethod.MethodName, StringFormat='Оплата: {0}'}"/>
+                            <TextBlock Text="{Binding TotalAmount, StringFormat='Сумма: {0:N2} ₽'}"/>
+                            <TextBlock x:Name="status" Text="Ожидает выдачи" FontWeight="SemiBold"/>
+                        </StackPanel>
+                        <DataTemplate.Triggers>
+                            <DataTrigger Binding="{Binding IsClosed}" Value="True">
+                                <Setter TargetName="status" Property="TextBlock.Text" Value="Выдан"/>
+                            </DataTrigger>
+                        </DataTemplate.Triggers>
+                    </DataTemplate>
+                </ListBox.ItemTemplate>
+            </ListBox>
+        </DockPanel>
     </Grid>
 </Page>
