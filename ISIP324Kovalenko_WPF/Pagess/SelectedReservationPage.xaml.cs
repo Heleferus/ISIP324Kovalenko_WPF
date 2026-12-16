@@ -70,7 +70,10 @@ namespace ISIP324Kovalenko_WPF.Pagess
                 MessageBoxImage.Question, MessageBoxResult.No) != MessageBoxResult.Yes)
                 return;
 
-            if (appointment.Status != 0 || appointment.AppointmentDateTime <= DateTime.Now)
+            bool available = Core.Context.MasterService.Any(m => m.MasterId == appointment.MasterId &&
+                m.ServiceTypeId == appointment.ServiceTypeId && !m.User.IsFrozen && m.User.RoleId == 2);
+
+            if (!available || appointment.Status != 0 || appointment.AppointmentDateTime <= DateTime.Now)
             {
                 MessageBox.Show("Это время уже недоступно. Выберите другое.");
             }

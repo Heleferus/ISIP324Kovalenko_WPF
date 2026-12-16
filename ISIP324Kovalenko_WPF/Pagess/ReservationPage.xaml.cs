@@ -32,8 +32,7 @@ namespace ISIP324Kovalenko_WPF.Pagess
         private void LoadAppointments()
         {
             DateTime now = DateTime.Now;
-            var appointments = Core.Context.Appointment
-                .Where(a => a.Status == 0 && a.AppointmentDateTime >= now);
+            var appointments = Core.Context.Appointment.Where(a => a.Status == 0 && a.AppointmentDateTime >= now && !a.User1.IsFrozen && a.User1.RoleId == 2).Where(a => Core.Context.MasterService.Any(m => m.MasterId == a.MasterId && m.ServiceTypeId == a.ServiceTypeId));
 
             if (service != null && master != null)
             {

@@ -20,8 +20,7 @@
             <Button x:Name="ResetDateButton" Content="Сбросить дату" Width="110" Height="28" Click="ResetDateButton_Click"/>
         </StackPanel>
 
-        <ListBox Grid.Row="2" x:Name="AppointmentsList" Margin="5" HorizontalContentAlignment="Stretch"
-                 ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+        <ListBox Grid.Row="2" x:Name="AppointmentsList" Margin="5" HorizontalContentAlignment="Stretch" ScrollViewer.HorizontalScrollBarVisibility="Disabled">
             <ListBox.ItemTemplate>
                 <DataTemplate>
                     <Grid Margin="5">
@@ -32,7 +31,8 @@
                         <StackPanel>
                             <TextBlock Text="{Binding ServiceType.ServiceName}" FontWeight="Bold" TextWrapping="Wrap"/>
                             <TextBlock TextWrapping="Wrap">
-                                Мастер: <Run Text="{Binding User1.LastName}"/> <Run Text="{Binding User1.FirstName}"/>
+                                Мастер: <Run Text="{Binding User1.LastName}"/> 
+                                <Run Text="{Binding User1.FirstName}"/>
                             </TextBlock>
                             <TextBlock Text="{Binding AppointmentDateTime, StringFormat='Дата и время: {0:dd.MM.yyyy HH:mm}'}"/>
                             <TextBlock Text="{Binding ServicePriceAtBooking, StringFormat='Стоимость: {0:N2} ₽'}"/>
@@ -42,7 +42,6 @@
                 </DataTemplate>
             </ListBox.ItemTemplate>
         </ListBox>
-        <TextBlock Grid.Row="2" x:Name="EmptyText" Text="Свободного времени нет" Visibility="Collapsed"
-                   HorizontalAlignment="Center" VerticalAlignment="Center"/>
+        <TextBlock Grid.Row="2" x:Name="EmptyText" Text="Свободного времени нет" Visibility="Collapsed" HorizontalAlignment="Center" VerticalAlignment="Center"/>
     </Grid>
 </Page>
