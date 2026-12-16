@@ -1,23 +1,8 @@
-﻿using System;
-using System.Collections.Generic;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows;
-using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
-using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Shapes;
-using System.Net.Mail;
 
 namespace ISIP324Kovalenko_WPF.Windows
 {
-    /// <summary>
-    /// Логика взаимодействия для RegistrationWindow.xaml
-    /// </summary>
     public partial class RegistrationWindow : Window
     {
         public RegistrationWindow()
@@ -36,48 +21,25 @@ namespace ISIP324Kovalenko_WPF.Windows
             string email = EmailTextBox.Text.Trim();
             string password = PasswordBox.Password;
 
-            if (string.IsNullOrWhiteSpace(lastName) || string.IsNullOrWhiteSpace(firstName) || string.IsNullOrWhiteSpace(phone) || string.IsNullOrWhiteSpace(email) || string.IsNullOrWhiteSpace(password))
+            if (lastName.Length > 100 || firstName.Length > 100 || middleName.Length > 100)
             {
-                ShowError("Заполните все обязательные поля.");
+                ShowError("В каждом поле ФИО допускается не более 100 символов.");
                 return;
             }
 
-            try
+            if (lastName == "" || firstName == "")
             {
-                MailAddress address = new MailAddress(email);
-                if (!string.Equals(address.Address, email, StringComparison.OrdinalIgnoreCase))
-                {
-                    ShowError("Введите корректный email.");
-                    return;
-                }
-            }
-            catch (FormatException)
-            {
-                ShowError("Введите корректный email.");
+                ShowError("Введите фамилию и имя.");
                 return;
             }
 
-            if (password.Length < 8)
-            {
-                ShowError("Пароль должен содержать не менее 8 символов.");
-                return;
-            }
+            string error = Core.CheckPassword(password, ConfirmPasswordBox.Password);
+            if (error == "")
+                error = Core.CheckContacts(email, phone, 0);
 
-            if (password != ConfirmPasswordBox.Password)
+            if (error != "")
             {
-                ShowError("Пароли не совпадают.");
-                return;
-            }
-
-            if (Core.Context.User.Any(existingUser => existingUser.Email == email))
-            {
-                ShowError("Пользователь с таким email уже зарегистрирован.");
-                return;
-            }
-
-            if (Core.Context.User.Any(u => u.PhoneNumber == phone))
-            {
-                ShowError("Этот номер телефона уже зарегистрирован.");
+                ShowError(error);
                 return;
             }
 
@@ -105,7 +67,6 @@ namespace ISIP324Kovalenko_WPF.Windows
 
             CreatedUserEmail = email;
             DialogResult = true;
-            Close();
         }
 
         private void ShowError(string message)

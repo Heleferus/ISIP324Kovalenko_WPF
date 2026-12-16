@@ -44,8 +44,7 @@
             </ListBox.ItemsPanel>
             <ListBox.ItemTemplate>
                 <DataTemplate>
-                    <Border x:Name="card" BorderBrush="Gray" BorderThickness="1" Margin="5" Padding="8" Background="White"
-                            MouseLeftButtonUp="Product_Click">
+                    <Border x:Name="card" BorderBrush="Gray" BorderThickness="1" Margin="5" Padding="8" Background="White" MouseLeftButtonUp="Product_Click">
                         <StackPanel Width="225">
                             <Image Source="{Binding ImagePath}" MaxHeight="120"/>
                             <TextBlock Text="{Binding ProductName}" FontWeight="Bold" TextWrapping="Wrap" MinHeight="36"/>

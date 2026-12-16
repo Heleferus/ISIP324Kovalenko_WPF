@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Data.Entity.Infrastructure;
 using System.Linq;
 using System.Windows;
@@ -20,7 +20,7 @@ namespace ISIP324Kovalenko_WPF.Pagess
             MasterText.Text = "Мастер: " + master.LastName + " " + master.FirstName + " " + master.MiddleName;
             cmbPayment.ItemsSource = Core.Context.PaymentMethod.ToList();
 
-            if (Core.CurrentUser != null && Core.CurrentUser.RoleId == 3)
+            if (Core.CurrentRole == 3)
                 ClientPanel.Visibility = Visibility.Visible;
         }
 
@@ -31,15 +31,17 @@ namespace ISIP324Kovalenko_WPF.Pagess
             if (search == "")
                 return;
 
-            var clients = Core.Context.User.Where(u => u.RoleId == 1 && !u.IsFrozen && (u.PhoneNumber.Contains(search) || (u.LastName + " " + u.FirstName + " " + (u.MiddleName ?? "")).Contains(search))).ToList();
-
-            cmbClient.ItemsSource = clients;
+            cmbClient.ItemsSource = Core.Context.User
+                .Where(u => u.RoleId == 1 && !u.IsFrozen)
+                .Where(u => u.PhoneNumber.Contains(search) ||
+                    (u.LastName + " " + u.FirstName + " " + (u.MiddleName ?? "")).Contains(search))
+                .ToList();
         }
 
         private void Book_Click(object sender, RoutedEventArgs e)
         {
             User client = Core.CurrentUser;
-            if (client == null || (client.RoleId != 1 && client.RoleId != 3))
+            if (!Core.CanBook())
                 return;
 
             if (client.RoleId == 3)

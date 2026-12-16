@@ -1,4 +1,4 @@
-﻿using System.Linq;
+using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
 using ISIP324Kovalenko_WPF.Windows;
@@ -77,12 +77,6 @@ namespace ISIP324Kovalenko_WPF.Pagess
 
         private void AddToCart_Click(object sender, RoutedEventArgs e)
         {
-            if (Core.CurrentUser == null)
-            {
-                MessageBox.Show("Войдите в аккаунт, чтобы добавить товар в корзину.");
-                return;
-            }
-
             Button button = sender as Button;
             Product product = button.DataContext as Product;
             MessageBox.Show(AddToCart(product));
@@ -90,6 +84,9 @@ namespace ISIP324Kovalenko_WPF.Pagess
 
         private string AddToCart(Product product)
         {
+            if (Core.CurrentRole != 1)
+                return "Войдите в аккаунт клиента, чтобы добавить товар в корзину.";
+
             if (product.IsFrozen || product.StockQuantity <= 0)
                 return "Товар недоступен.";
 
@@ -114,7 +111,7 @@ namespace ISIP324Kovalenko_WPF.Pagess
 
         private void Cart_Click(object sender, RoutedEventArgs e)
         {
-            if (Core.CurrentUser == null)
+            if (Core.CurrentRole != 1)
             {
                 MessageBox.Show("Войдите в аккаунт, чтобы открыть корзину.");
                 return;

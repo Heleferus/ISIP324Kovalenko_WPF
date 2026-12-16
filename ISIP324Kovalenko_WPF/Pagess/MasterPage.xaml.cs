@@ -14,7 +14,7 @@ namespace ISIP324Kovalenko_WPF.Pagess
         private void MasterPage_Loaded(object sender, RoutedEventArgs e)
         {
             User master = Core.CurrentUser;
-            if (master == null || master.RoleId != 2 || master.IsFrozen)
+            if (Core.CurrentRole != 2)
             {
                 NavigationService.Navigate(new StartPage());
                 return;
@@ -26,7 +26,8 @@ namespace ISIP324Kovalenko_WPF.Pagess
                 LoadAppointments();
 
             var services = Core.Context.ServiceType.OrderBy(s => s.ServiceName).ToList();
-            var myServices = Core.Context.MasterService.Where(m => m.MasterId == master.Id).Select(m => m.ServiceTypeId).ToList();
+            var myServices = Core.Context.MasterService.Where(m => m.MasterId == master.Id)
+                .Select(m => m.ServiceTypeId).ToList();
 
             lstServices.ItemsSource = services;
             foreach (var service in services)
@@ -44,7 +45,7 @@ namespace ISIP324Kovalenko_WPF.Pagess
         private void LoadAppointments()
         {
             User master = Core.CurrentUser;
-            if (master == null || master.RoleId != 2 || master.IsFrozen)
+            if (Core.CurrentRole != 2)
                 return;
 
             int status = cmbStatus.SelectedIndex + 1;
@@ -72,7 +73,7 @@ namespace ISIP324Kovalenko_WPF.Pagess
         private void SaveServices_Click(object sender, RoutedEventArgs e)
         {
             User master = Core.CurrentUser;
-            if (master == null || master.RoleId != 2 || master.IsFrozen)
+            if (Core.CurrentRole != 2)
                 return;
 
             SaveServices(master.Id);
@@ -91,7 +92,7 @@ namespace ISIP324Kovalenko_WPF.Pagess
                 if (selected && link == null)
                     Core.Context.MasterService.Add(new MasterService { MasterId = masterId, ServiceTypeId = service.Id });
 
-                if (!selected && link != null)
+                else if (!selected && link != null)
                     Core.Context.MasterService.Remove(link);
             }
 

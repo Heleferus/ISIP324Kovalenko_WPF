@@ -1,8 +1,6 @@
-using System;
 using System.Data.Entity;
 using System.Data.Entity.Infrastructure;
 using System.Linq;
-using System.Net.Mail;
 using System.Windows;
 
 namespace ISIP324Kovalenko_WPF.Windows
@@ -48,7 +46,7 @@ namespace ISIP324Kovalenko_WPF.Windows
 
         private string SaveUser()
         {
-            if (!Core.IsAdmin())
+            if (Core.CurrentRole != 4)
                 return "Изменять пользователей может только администратор.";
 
             string lastName = txtLastName.Text.Trim();
@@ -58,37 +56,30 @@ namespace ISIP324Kovalenko_WPF.Windows
             string password = txtPassword.Password;
             Role role = cmbRole.SelectedItem as Role;
 
-            if (lastName == "" || firstName == "" || phone == "" || email == "" || role == null)
-                return "Заполните фамилию, имя, телефон, email и выберите роль.";
-
-            try
-            {
-                if (new MailAddress(email).Address != email)
-                    return "Введите корректный email.";
-            }
-            catch (FormatException)
-            {
-                return "Введите корректный email.";
-            }
-
-            if (password != txtConfirm.Password)
-                return "Пароли не совпадают.";
-
-            if ((user == null || password != "") && (password.Length < 8 || string.IsNullOrWhiteSpace(password)))
-                return "Пароль должен содержать не менее 8 символов.";
+            if (lastName == "" || firstName == "" || role == null)
+                return "Заполните фамилию, имя и выберите роль.";
 
             int id = 0;
             if (user != null)
                 id = user.Id;
 
-            if (Core.Context.User.Any(u => u.Id != id && u.Email == email))
-                return "Этот email уже используется.";
+            string error = Core.CheckContacts(email, phone, id);
+            if (error != "")
+                return error;
 
-            if (Core.Context.User.Any(u => u.Id != id && u.PhoneNumber == phone))
-                return "Этот номер телефона уже используется.";
+            // При редактировании оба поля пароля можно оставить пустыми.
+            if (user == null || password != "" || txtConfirm.Password != "")
+            {
+                error = Core.CheckPassword(password, txtConfirm.Password);
+                if (error != "")
+                    return error;
+            }
 
             if (user != null && role.Id != 4 && Core.IsLastAdmin(user))
                 return "Сначала назначьте другого активного администратора.";
+
+            if (user != null && role.Id != 2 && Core.HasMasterAppointments(user))
+                return "У мастера есть незавершённые записи. Сначала завершите или отмените их.";
 
             User account = user;
             if (account == null)

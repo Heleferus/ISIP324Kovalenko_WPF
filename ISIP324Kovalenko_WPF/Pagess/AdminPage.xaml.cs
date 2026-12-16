@@ -20,32 +20,30 @@ namespace ISIP324Kovalenko_WPF.Pagess
 
         private void LoadUsers()
         {
-            if (!Core.IsAdmin())
+            if (Core.CurrentRole != 4)
             {
                 lstUsers.ItemsSource = null;
                 return;
             }
 
-            lstUsers.ItemsSource = Core.Context.User.OrderBy(u => u.LastName)
-                .ThenBy(u => u.FirstName).ToList();
+            lstUsers.ItemsSource = Core.Context.User.OrderBy(u => u.LastName).ThenBy(u => u.FirstName).ToList();
         }
 
         private void Add_Click(object sender, RoutedEventArgs e)
         {
-            if (!Core.IsAdmin()) return;
-
-            UserWindow window = new UserWindow();
-            window.Owner = Window.GetWindow(this);
-            if (window.ShowDialog() == true)
-                LoadUsers();
+            OpenUserWindow(null);
         }
 
         private void Edit_Click(object sender, RoutedEventArgs e)
         {
-            if (!Core.IsAdmin()) return;
-
             Button button = sender as Button;
-            User user = button.DataContext as User;
+            OpenUserWindow(button.DataContext as User);
+        }
+
+        private void OpenUserWindow(User user)
+        {
+            if (Core.CurrentRole != 4) return;
+
             UserWindow window = new UserWindow(user);
             window.Owner = Window.GetWindow(this);
             if (window.ShowDialog() == true)
@@ -54,7 +52,7 @@ namespace ISIP324Kovalenko_WPF.Pagess
 
         private void Freeze_Click(object sender, RoutedEventArgs e)
         {
-            if (!Core.IsAdmin()) return;
+            if (Core.CurrentRole != 4) return;
 
             Button button = sender as Button;
             User user = button.DataContext as User;
@@ -70,35 +68,42 @@ namespace ISIP324Kovalenko_WPF.Pagess
                 MessageBoxImage.Question, MessageBoxResult.No) != MessageBoxResult.Yes)
                 return;
 
-            ChangeStatus(user);
+            string error = ChangeStatus(user);
+            if (error != "")
+            {
+                MessageBox.Show(error);
+                return;
+            }
             RefreshUsers(user);
         }
 
-        private void ChangeStatus(User user)
+        private string ChangeStatus(User user)
         {
-            if (!Core.IsAdmin()) return;
+            if (Core.CurrentRole != 4)
+                return "Изменять статус может только администратор.";
 
             if (Core.IsLastAdmin(user))
-            {
-                MessageBox.Show("Нельзя заморозить последнего активного администратора.");
-                return;
-            }
+                return "Нельзя заморозить последнего активного администратора.";
+
+            if (!user.IsFrozen && Core.HasMasterAppointments(user))
+                return "У мастера есть незавершённые записи. Сначала завершите или отмените их.";
 
             user.IsFrozen = !user.IsFrozen;
             try
             {
                 Core.Context.SaveChanges();
+                return "";
             }
             catch (DbUpdateException)
             {
                 Core.Context.Entry(user).Reload();
-                MessageBox.Show("Не удалось изменить статус пользователя.");
+                return "Не удалось изменить статус пользователя.";
             }
         }
 
         private void RefreshUsers(User user)
         {
-            if (user.Id == Core.CurrentUser.Id)
+            if (user != null && user.Id == Core.CurrentUser.Id)
             {
                 if (user.IsFrozen)
                     Core.CurrentUser = null;

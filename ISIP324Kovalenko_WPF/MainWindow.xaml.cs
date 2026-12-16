@@ -1,5 +1,4 @@
-﻿using System.Windows;
-
+using System.Windows;
 using System.Windows.Navigation;
 using ISIP324Kovalenko_WPF.Pagess;
 using ISIP324Kovalenko_WPF.Windows;
@@ -29,40 +28,43 @@ namespace ISIP324Kovalenko_WPF
             AdminMenu.Visibility = Visibility.Collapsed;
 
             User user = Core.CurrentUser;
-            if (user == null)
+            int role = Core.CurrentRole;
+            if (role == 0)
             {
                 CurrentUserText.Text = "";
                 LoginButton.Visibility = Visibility.Visible;
                 LogoutButton.Visibility = Visibility.Collapsed;
-                ReservationMenu.Visibility = Visibility.Visible;
-                GoodsMenu.Visibility = Visibility.Visible;
-                MainFrame.Navigate(new StartPage());
-                return;
+            }
+            else
+            {
+                CurrentUserText.Text = user.LastName + " " + user.FirstName;
+                LoginButton.Visibility = Visibility.Collapsed;
+                LogoutButton.Visibility = Visibility.Visible;
             }
 
-            CurrentUserText.Text = user.LastName + " " + user.FirstName;
-            LoginButton.Visibility = Visibility.Collapsed;
-            LogoutButton.Visibility = Visibility.Visible;
-
-            if (user.RoleId == 1)
+            if (Core.CanViewCatalog())
             {
                 ReservationMenu.Visibility = Visibility.Visible;
                 GoodsMenu.Visibility = Visibility.Visible;
+            }
+
+            if (role == 1)
+            {
                 CartMenu.Visibility = Visibility.Visible;
                 AccountMenu.Visibility = Visibility.Visible;
-                MainFrame.Navigate(new StartPage());
             }
-            else if (user.RoleId == 2)
+
+            if (role == 2)
             {
                 MasterMenu.Visibility = Visibility.Visible;
                 MainFrame.Navigate(new MasterPage());
             }
-            else if (user.RoleId == 3)
+            else if (role == 3)
             {
                 ManagerMenu.Visibility = Visibility.Visible;
                 MainFrame.Navigate(new ManagerPage());
             }
-            else if (user.RoleId == 4)
+            else if (role == 4)
             {
                 AdminMenu.Visibility = Visibility.Visible;
                 MainFrame.Navigate(new AdminPage());
@@ -92,43 +94,43 @@ namespace ISIP324Kovalenko_WPF
 
         private void Reservation_Click(object sender, RoutedEventArgs e)
         {
-            if (Core.CurrentUser == null || Core.CurrentUser.RoleId == 1)
+            if (Core.CanViewCatalog())
                 MainFrame.Navigate(new ReservationPage());
         }
 
         private void Goods_Click(object sender, RoutedEventArgs e)
         {
-            if (Core.CurrentUser == null || Core.CurrentUser.RoleId == 1)
+            if (Core.CanViewCatalog())
                 MainFrame.Navigate(new GoodsPage());
         }
 
         private void Cart_Click(object sender, RoutedEventArgs e)
         {
-            if (Core.CurrentUser != null && Core.CurrentUser.RoleId == 1)
+            if (Core.CurrentRole == 1)
                 MainFrame.Navigate(new CartPage());
         }
 
         private void Account_Click(object sender, RoutedEventArgs e)
         {
-            if (Core.CurrentUser != null && Core.CurrentUser.RoleId == 1)
+            if (Core.CurrentRole == 1)
                 MainFrame.Navigate(new AccountPage());
         }
 
         private void Master_Click(object sender, RoutedEventArgs e)
         {
-            if (Core.CurrentUser != null && Core.CurrentUser.RoleId == 2)
+            if (Core.CurrentRole == 2)
                 MainFrame.Navigate(new MasterPage());
         }
 
         private void Manager_Click(object sender, RoutedEventArgs e)
         {
-            if (Core.CurrentUser != null && Core.CurrentUser.RoleId == 3)
+            if (Core.CurrentRole == 3)
                 MainFrame.Navigate(new ManagerPage());
         }
 
         private void Admin_Click(object sender, RoutedEventArgs e)
         {
-            if (Core.CurrentUser != null && Core.CurrentUser.RoleId == 4)
+            if (Core.CurrentRole == 4)
                 MainFrame.Navigate(new AdminPage());
         }
 

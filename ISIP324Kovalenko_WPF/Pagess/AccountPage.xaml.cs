@@ -1,4 +1,4 @@
-﻿using System.Linq;
+using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
 
@@ -14,10 +14,13 @@ namespace ISIP324Kovalenko_WPF.Pagess
         private void AccountPage_Loaded(object sender, RoutedEventArgs e)
         {
             User user = Core.CurrentUser;
-            if (user == null || user.RoleId != 1)
+            if (Core.CurrentRole != 1)
             {
-                MessageBox.Show("Личный кабинет доступен только клиентам.");
-                NavigationService.Navigate(new StartPage());
+                DataContext = null;
+                lstAppointments.ItemsSource = null;
+                lstOrders.ItemsSource = null;
+                if (NavigationService != null)
+                    NavigationService.Navigate(new StartPage());
                 return;
             }
 
@@ -42,3 +45,4 @@ namespace ISIP324Kovalenko_WPF.Pagess
         }
     }
 }
+

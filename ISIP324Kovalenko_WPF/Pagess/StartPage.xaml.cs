@@ -1,4 +1,4 @@
-﻿using System.Linq;
+using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
 
@@ -25,7 +25,10 @@ namespace ISIP324Kovalenko_WPF.Pagess
                 return;
             }
 
-            var masters = Core.Context.MasterService.Where(m => m.ServiceTypeId == service.Id && m.User.RoleId == 2 && !m.User.IsFrozen).Select(m => m.User).OrderBy(u => u.LastName).ThenBy(u => u.FirstName).ToList();
+            var masters = Core.Context.MasterService
+                .Where(m => m.ServiceTypeId == service.Id && m.User.RoleId == 2 && !m.User.IsFrozen)
+                .Select(m => m.User)
+                .OrderBy(u => u.LastName).ThenBy(u => u.FirstName).ToList();
 
             if (masters.Count == 0)
             {
@@ -41,7 +44,7 @@ namespace ISIP324Kovalenko_WPF.Pagess
         private void MasterFilter_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
             ShowSlotsButton.IsEnabled = MasterFilter.SelectedItem != null;
-            if (MasterFilter.SelectedItem != null)
+            if (ShowSlotsButton.IsEnabled)
                 SelectionHint.Text = "Теперь можно посмотреть свободное время.";
             else
                 SelectionHint.Text = "Выберите мастера.";
@@ -54,8 +57,7 @@ namespace ISIP324Kovalenko_WPF.Pagess
             if (service == null || master == null)
                 return;
 
-            User user = Core.CurrentUser;
-            if (user != null && user.RoleId != 1 && user.RoleId != 3)
+            if (Core.CurrentUser != null && !Core.CanBook())
             {
                 MessageBox.Show("Записать на услугу может клиент или менеджер.");
                 return;

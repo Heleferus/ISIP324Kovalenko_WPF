@@ -7,19 +7,19 @@
         <StackPanel Margin="20">
             <TextBlock Text="Регистрация" FontSize="20" FontWeight="Bold" Margin="5,5,5,15"/>
             <TextBlock Text="Фамилия" Margin="5,5,5,0"/>
-            <TextBox x:Name="LastNameTextBox" Height="26" Margin="5" VerticalContentAlignment="Center"/>
+            <TextBox x:Name="LastNameTextBox" MaxLength="100" Height="26" Margin="5" VerticalContentAlignment="Center"/>
             <TextBlock Text="Имя" Margin="5,5,5,0"/>
-            <TextBox x:Name="FirstNameTextBox" Height="26" Margin="5" VerticalContentAlignment="Center"/>
+            <TextBox x:Name="FirstNameTextBox" MaxLength="100" Height="26" Margin="5" VerticalContentAlignment="Center"/>
             <TextBlock Text="Отчество (необязательно)" Margin="5,5,5,0"/>
-            <TextBox x:Name="MiddleNameTextBox" Height="26" Margin="5" VerticalContentAlignment="Center"/>
+            <TextBox x:Name="MiddleNameTextBox" MaxLength="100" Height="26" Margin="5" VerticalContentAlignment="Center"/>
             <TextBlock Text="Номер телефона" Margin="5,5,5,0"/>
-            <TextBox x:Name="PhoneTextBox" Height="26" Margin="5" VerticalContentAlignment="Center"/>
+            <TextBox x:Name="PhoneTextBox" MaxLength="30" Height="26" Margin="5" VerticalContentAlignment="Center"/>
             <TextBlock Text="Email" Margin="5,5,5,0"/>
-            <TextBox x:Name="EmailTextBox" Height="26" Margin="5" VerticalContentAlignment="Center"/>
+            <TextBox x:Name="EmailTextBox" MaxLength="150" Height="26" Margin="5" VerticalContentAlignment="Center"/>
             <TextBlock Text="Пароль (не менее 8 символов)" Margin="5,5,5,0"/>
-            <PasswordBox x:Name="PasswordBox" Height="26" Margin="5" VerticalContentAlignment="Center"/>
+            <PasswordBox x:Name="PasswordBox" MaxLength="256" Height="26" Margin="5" VerticalContentAlignment="Center"/>
             <TextBlock Text="Повторите пароль" Margin="5,5,5,0"/>
-            <PasswordBox x:Name="ConfirmPasswordBox" Height="26" Margin="5" VerticalContentAlignment="Center"/>
+            <PasswordBox x:Name="ConfirmPasswordBox" MaxLength="256" Height="26" Margin="5" VerticalContentAlignment="Center"/>
             <TextBlock x:Name="ErrorText" TextWrapping="Wrap" Foreground="Firebrick" Visibility="Collapsed" Margin="5"/>
             <Button Content="Зарегистрироваться" IsDefault="True" Height="30" Margin="5,15,5,5" Click="RegisterButton_Click"/>
             <Button Content="Назад" IsCancel="True" Height="28" Width="100" Margin="5"/>

@@ -18,7 +18,7 @@ namespace ISIP324Kovalenko_WPF.Pagess
         private bool IsMyAppointment()
         {
             User master = Core.CurrentUser;
-            return master != null && master.RoleId == 2 && !master.IsFrozen &&
+            return Core.CurrentRole == 2 &&
                    appointment.MasterId == master.Id && appointment.ClientId != null;
         }
 
@@ -69,7 +69,7 @@ namespace ISIP324Kovalenko_WPF.Pagess
 
         private bool CompleteAppointment()
         {
-            if (!IsMyAppointment() || appointment.Status != 1 || appointment.AppointmentDateTime > DateTime.Now)
+            if (appointment.Status != 1 || appointment.AppointmentDateTime > DateTime.Now)
                 return false;
 
             int? clientId = appointment.ClientId;
