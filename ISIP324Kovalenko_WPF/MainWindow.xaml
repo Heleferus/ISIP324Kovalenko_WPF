@@ -10,7 +10,7 @@
         MinHeight="600"
         MinWidth="900"
         WindowStartupLocation="CenterScreen"
-        Background="#F4F6FA">
+        Background="White">
     <Window.Resources>
         <Style TargetType="MenuItem">
             <Setter Property="Foreground" Value="Black" />

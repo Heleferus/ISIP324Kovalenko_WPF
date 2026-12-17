@@ -42,7 +42,7 @@ namespace ISIP324Kovalenko_WPF.Windows
 
         private string PlaceOrder()
         {
-            // Заказ, остатки и корзина должны измениться вместе.
+            
             try
             {
                 using (var db = new pr13Entities())
@@ -77,7 +77,6 @@ namespace ISIP324Kovalenko_WPF.Windows
             if (payment == null)
                 return "Выберите способ оплаты.";
 
-            // Сначала проверяем всю корзину, затем списываем товары.
             var cart = db.CartItem.Where(c => c.UserId == user.Id).ToList();
             string error = CheckCart(cart);
             if (error != "")

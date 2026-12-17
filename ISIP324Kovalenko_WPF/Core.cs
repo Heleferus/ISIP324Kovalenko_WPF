@@ -11,7 +11,6 @@ namespace ISIP324Kovalenko_WPF
 
         public static User CurrentUser { get; set; }
 
-        // 0 — гость, 1 — клиент, 2 — мастер, 3 — менеджер, 4 — администратор.
         public static int CurrentRole
         {
             get
@@ -49,7 +48,6 @@ namespace ISIP324Kovalenko_WPF
             return !Context.User.Any(u => u.Id != user.Id && u.RoleId == 4 && !u.IsFrozen);
         }
 
-        // Для нового пользователя id равен 0. При изменении не сравниваем пользователя с самим собой.
         public static string CheckContacts(string email, string phone, int id)
         {
             if (phone == "" || email == "")
@@ -93,14 +91,10 @@ namespace ISIP324Kovalenko_WPF
             return items.Sum(item => item.Product.FinalPrice * item.Quantity);
         }
 
-        // Свободное время для записи клиента и переноса записи менеджером.
         public static List<Appointment> FreeSlots(int masterId = 0, int serviceId = 0, DateTime? date = null)
         {
             DateTime now = DateTime.Now;
-            var slots = Context.Appointment
-                .Where(a => a.Status == 0 && a.AppointmentDateTime > now)
-                .Where(a => a.User1.RoleId == 2 && !a.User1.IsFrozen)
-                .Where(a => a.User1.MasterService.Any(m => m.ServiceTypeId == a.ServiceTypeId));
+            var slots = Context.Appointment.Where(a => a.Status == 0 && a.AppointmentDateTime > now).Where(a => a.User1.RoleId == 2 && !a.User1.IsFrozen).Where(a => a.User1.MasterService.Any(m => m.ServiceTypeId == a.ServiceTypeId));
 
             if (masterId != 0 && serviceId != 0)
                 slots = slots.Where(a => a.MasterId == masterId && a.ServiceTypeId == serviceId);

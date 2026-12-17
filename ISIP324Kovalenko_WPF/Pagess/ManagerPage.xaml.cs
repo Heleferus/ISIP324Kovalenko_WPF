@@ -79,8 +79,7 @@ namespace ISIP324Kovalenko_WPF.Pagess
             if (status == 0)
                 lstAppointments.ItemsSource = Core.FreeSlots();
             else
-                lstAppointments.ItemsSource = Core.Context.Appointment.Where(a => a.Status == status)
-                    .OrderBy(a => a.AppointmentDateTime).ToList();
+                lstAppointments.ItemsSource = Core.Context.Appointment.Where(a => a.Status == status).OrderBy(a => a.AppointmentDateTime).ToList();
 
             movePanel.Visibility = Visibility.Collapsed;
             if (status == 1)
@@ -152,9 +151,7 @@ namespace ISIP324Kovalenko_WPF.Pagess
         private bool TimeIsBusy(int masterId, DateTime start, int duration)
         {
             DateTime end = start.AddMinutes(duration);
-            var schedule = Core.Context.Appointment
-                .Where(a => a.MasterId == masterId && a.Status != 3 && a.AppointmentDateTime < end)
-                .ToList();
+            var schedule = Core.Context.Appointment.Where(a => a.MasterId == masterId && a.Status != 3 && a.AppointmentDateTime < end).ToList();
 
             foreach (var row in schedule)
             {
@@ -522,9 +519,7 @@ namespace ISIP324Kovalenko_WPF.Pagess
         private bool HasTimeConflict(int serviceId, int duration)
         {
             DateTime now = DateTime.Now;
-            var schedule = Core.Context.Appointment
-                .Where(a => a.Status == 1 || (a.Status == 0 && a.AppointmentDateTime >= now))
-                .OrderBy(a => a.MasterId).ThenBy(a => a.AppointmentDateTime).ToList();
+            var schedule = Core.Context.Appointment.Where(a => a.Status == 1 || (a.Status == 0 && a.AppointmentDateTime >= now)).OrderBy(a => a.MasterId).ThenBy(a => a.AppointmentDateTime).ToList();
 
             for (int i = 0; i < schedule.Count - 1; i++)
             {

@@ -107,16 +107,8 @@ namespace ISIP324Kovalenko_WPF.Pagess
             appointment.PaymentMethodId = payment.Id;
             appointment.Comment = txtComment.Text.Trim();
             appointment.Status = 1;
-
-            try
-            {
-                Core.Context.SaveChanges();
-            }
-            catch (DbUpdateException)
-            {
-                Core.Context.Entry(appointment).Reload();
-                throw;
-            }
+               
+            Core.Context.SaveChanges();
         }
     }
 }

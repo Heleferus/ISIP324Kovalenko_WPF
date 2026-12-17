@@ -67,7 +67,7 @@ namespace ISIP324Kovalenko_WPF.Windows
             if (error != "")
                 return error;
 
-            // При редактировании оба поля пароля можно оставить пустыми.
+            
             if (user == null || password != "" || txtConfirm.Password != "")
             {
                 error = Core.CheckPassword(password, txtConfirm.Password);
@@ -98,20 +98,10 @@ namespace ISIP324Kovalenko_WPF.Windows
             if (password != "")
                 account.Password = password;
 
-            try
-            {
-                Core.Context.SaveChanges();
-                return "";
-            }
-            catch (DbUpdateException)
-            {
-                if (user == null)
-                    Core.Context.Entry(account).State = EntityState.Detached;
-                else
-                    Core.Context.Entry(account).Reload();
-
-                return "Не удалось сохранить пользователя. Проверьте введённые данные.";
-            }
+            
+            Core.Context.SaveChanges();
+            return "";
+         
         }
     }
 }

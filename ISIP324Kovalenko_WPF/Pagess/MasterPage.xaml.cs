@@ -26,8 +26,7 @@ namespace ISIP324Kovalenko_WPF.Pagess
                 LoadAppointments();
 
             var services = Core.Context.ServiceType.OrderBy(s => s.ServiceName).ToList();
-            var myServices = Core.Context.MasterService.Where(m => m.MasterId == master.Id)
-                .Select(m => m.ServiceTypeId).ToList();
+            var myServices = Core.Context.MasterService.Where(m => m.MasterId == master.Id).Select(m => m.ServiceTypeId).ToList();
 
             lstServices.ItemsSource = services;
             foreach (var service in services)
@@ -49,8 +48,7 @@ namespace ISIP324Kovalenko_WPF.Pagess
                 return;
 
             int status = cmbStatus.SelectedIndex + 1;
-            var appointments = Core.Context.Appointment
-                .Where(a => a.MasterId == master.Id && a.ClientId != null && a.Status == status);
+            var appointments = Core.Context.Appointment.Where(a => a.MasterId == master.Id && a.ClientId != null && a.Status == status);
 
             if (status == 1)
                 lstAppointments.ItemsSource = appointments.OrderBy(a => a.AppointmentDateTime).ToList();
